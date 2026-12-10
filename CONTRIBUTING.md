@@ -42,6 +42,7 @@ packages/
   react/  React bindings (react is a peer dependency)
 apps/
   playground/  Vite + React demo app
+test-utils/    helpers shared by the tests of several packages
 docs/
   brief.md  the original project brief: API contract and milestones
   adr/      architecture decision records
@@ -79,6 +80,8 @@ Naming and structure:
 ## Performance rules
 
 - **No allocation in hot paths.** Any function called every frame takes an `out` parameter and returns it. Do not create arrays, objects or closures inside per-frame code. Create scratch buffers once at module level or in a factory.
+- **Pass fractions through buffers, not arguments.** V8 allocates a heap object for a fractional number passed to, or returned from, a call it does not inline. Internal helpers read and write fractions in module-level `Float64Array`s. Pass and return integers, booleans and arrays freely.
+- **Test it.** Every package with per-frame code has an `*-alloc.test.js` that runs the hot path in a loop and checks `steadyStateAllocations` from [`test-utils/gc.js`](./test-utils/gc.js) reports nothing. Build all inputs before the loop: the test loop may run unoptimized, and then it allocates for every fraction it touches.
 - Use **typed arrays** (`Float32Array`, `Int16Array`) for numeric data.
 - Validate input when objects are created and throw an `Error` with a clear message. Do not validate inside per-frame functions.
 

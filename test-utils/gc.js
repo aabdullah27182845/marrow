@@ -1,26 +1,48 @@
-import { GCProfiler, setFlagsFromString } from 'node:v8';
+import { GCProfiler, getHeapSpaceStatistics, setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
 
 setFlagsFromString('--expose-gc');
 const gc = runInNewContext('gc');
 
+// Measuring itself allocates a few kilobytes; real per-call allocation adds far more.
+const NOISE_BYTES = 64 * 1024;
+const ATTEMPTS = 5;
+
+function newSpaceUsed() {
+  return getHeapSpaceStatistics().find((s) => s.space_name === 'new_space').space_used_size;
+}
+
 /**
- * Returns the garbage collections V8 performs while `fn` runs twice in steady state. V8 only
- * collects when allocation fills the heap, so a loop long enough to allocate megabytes if it
- * allocated anything must report none.
+ * Reports heap allocation while `fn` runs twice in steady state, as a list of findings that is
+ * empty for allocation-free code. New objects go to V8's young generation, so its growth
+ * measures allocation directly; once it fills, V8 collects it, and each collection is reported.
  *
- * `fn` runs once first, unmeasured, because the optimizing compiler allocates while it works and
- * finishes at a time that depends on machine speed. A full collection then clears any marking
- * work left over from setup.
+ * The optimizing compiler allocates while it works and finishes at a time that depends on machine
+ * speed, so a measurement can catch its one-off work. Measuring is retried a few times and passes
+ * if any attempt is clean: allocation in the code under test shows up in every attempt.
  * @param {() => void} fn
- * @returns {string[]} One entry per collection, naming its type.
+ * @returns {string[]} For the last attempt: one entry per collection, naming its type, or one
+ *   entry giving the bytes allocated when no collection ran.
  */
-export function steadyStateCollections(fn) {
+export function steadyStateAllocations(fn) {
   fn();
-  gc();
-  const profiler = new GCProfiler();
-  profiler.start();
-  fn();
-  fn();
-  return profiler.stop().statistics.map((s) => s.gcType);
+  let findings = [];
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+    gc();
+    const profiler = new GCProfiler();
+    profiler.start();
+    const before = newSpaceUsed();
+    fn();
+    fn();
+    const grown = newSpaceUsed() - before;
+    const collections = profiler.stop().statistics.map((s) => s.gcType);
+    findings =
+      collections.length > 0
+        ? collections
+        : grown > NOISE_BYTES
+          ? [`allocated ${grown} bytes`]
+          : [];
+    if (findings.length === 0) break;
+  }
+  return findings;
 }

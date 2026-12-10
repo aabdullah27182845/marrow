@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { computeSkinMatrices, computeWorld, createPose } from '@marrow/core';
-import { steadyStateCollections } from '../../../test-utils/gc.js';
+import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { makeTreeSkeleton } from './fixtures.js';
 
 // Running the hot path long enough to allocate many megabytes if it allocated anything at all,
 // and observing zero collections, shows it is allocation-free.
 function collectionsOver(fn, iterations) {
-  return steadyStateCollections(() => {
+  return steadyStateAllocations(() => {
     for (let i = 0; i < iterations; i++) fn();
   });
 }

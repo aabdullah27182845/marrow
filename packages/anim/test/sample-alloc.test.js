@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { createPose, createSkeleton } from '@marrow/core';
 import { createClip, sampleClip } from '@marrow/anim';
-import { steadyStateCollections } from '../../../test-utils/gc.js';
+import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { seededRandom } from './helpers.js';
 
 // See packages/core/test/fk-alloc.test.js: zero collections over a long burst of calls shows
@@ -42,5 +42,5 @@ it('sampleClip does not allocate', { timeout: 60_000 }, () => {
   const run = () => {
     for (let i = 0; i < 500_000; i++) sampleClip(clip, skeleton, i % 1200, pose, options);
   };
-  expect(steadyStateCollections(run)).toEqual([]);
+  expect(steadyStateAllocations(run)).toEqual([]);
 });
