@@ -33,7 +33,7 @@ There is also `apps/playground`, a Vite and React app for trying every feature i
 
 ## A taste of the API
 
-Loading, sampling, forward kinematics and skinning work today. `solveTwoBone` arrives with the IK milestone (M3).
+Everything in this example works today.
 
 ```js
 import { createSkeleton, createPose, computeWorld, computeSkinMatrices } from '@marrow/core';
@@ -73,7 +73,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 - [x] **M0: Scaffold.** Monorepo, npm workspaces, ESLint, Prettier, Vitest, CI on Node 20 and 22, Changesets.
 - [x] **M1: Maths and FK.** `vec3`, `quat`, `mat4`, `createSkeleton`, poses, `computeWorld`, `computeSkinMatrices`, and benchmarks for 100 and 10,000 bones.
 - [x] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
-- [ ] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests.
+- [x] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests, and an IK mode in the playground.
 - [ ] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees and state machines with cross-fades.
 - [ ] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping.
 - [ ] **M6: Adapters.** Three.js bridge (checked against `THREE.Skeleton` with golden tests) and React hooks.
@@ -82,7 +82,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 ## Design principles
 
 1. **No allocation in hot paths.** If a function runs every frame, it writes into an `out` parameter and returns it.
-2. **Validate early, trust later.** Factories such as `createSkeleton` check their input and throw clear errors. Per-frame functions do not repeat those checks.
+2. **Validate early, trust later.** Factories such as `createSkeleton` check their input and throw clear errors. Per-frame functions do not repeat those checks. IK solvers are the exception, because their options have no factory ([ADR 0009](./docs/adr/0009-ik-solvers.md)).
 3. **Small, pure functions.** The core has no classes. Factories return plain objects, and each file holds one concept.
 4. **Bones are sorted parent-first.** `parents[i] < i` for every bone, so one forward pass over the array solves FK.
 5. **Write decisions down.** Design choices are recorded as ADRs in `docs/adr/`.
