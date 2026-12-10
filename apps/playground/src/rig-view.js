@@ -7,7 +7,8 @@ const BONE_COLOR = 0xffb347;
 
 /**
  * Three.js objects for one loaded asset: skinned meshes (CPU skinning) and a bone overlay.
- * Everything per frame goes through preallocated buffers.
+ * Everything per frame goes through preallocated buffers. `update` poses the rig from a clip;
+ * callers that pose `pose` themselves call `draw` instead.
  * @param {ReturnType<typeof import('@marrow/gltf').loadGLTF>} asset
  */
 export function createRigView(asset) {
@@ -84,6 +85,12 @@ export function createRigView(asset) {
     resetToBind(skeleton, pose);
     const clip = asset.clips[clipIndex];
     if (clip) sampleClip(clip, skeleton, time, pose, loop ? LOOP : ONCE);
+    draw();
+  }
+
+  /** Skins the meshes and moves the bone overlay to match `pose`. */
+  function draw() {
+    if (!skeleton) return;
     computeWorld(skeleton, pose, world);
     computeSkinMatrices(skeleton, world, skin);
 
@@ -133,7 +140,7 @@ export function createRigView(asset) {
     });
   }
 
-  return { group, bounds, update, setVisibility, dispose };
+  return { group, bounds, pose, update, draw, setVisibility, dispose };
 }
 
 const LOOP = { loop: true };
