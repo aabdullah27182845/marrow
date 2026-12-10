@@ -1,2 +1,1 @@
-// Public API of @marrow/gltf. Implemented in milestone M2.
-export {};
+export { loadGLTF } from './load-gltf.js';
