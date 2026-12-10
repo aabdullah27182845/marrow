@@ -7,15 +7,17 @@
 
 const U = 0;
 const DT = 1;
-const scratch = new Float64Array(2);
+const TIME = 2;
+const scratch = new Float64Array(3);
 
 /**
- * Index of the last keyframe whose time is `<= time`. Assumes `times[0] <= time < times[n-1]`.
+ * Index of the last keyframe whose time is `<= scratch[TIME]`. Assumes
+ * `times[0] <= scratch[TIME] < times[n-1]`.
  * @param {Float32Array} times
- * @param {number} time
  * @returns {number}
  */
-export function findKey(times, time) {
+function findKey(times) {
+  const time = scratch[TIME];
   let lo = 0;
   let hi = times.length - 1;
   while (hi - lo > 1) {
@@ -128,7 +130,8 @@ export function sampleTrack(track, clock, out, o) {
   const last = times.length - 1;
   if (time <= times[0]) return copyKey(track, 0, out, o);
   if (time >= times[last]) return copyKey(track, last, out, o);
-  const k = findKey(times, time);
+  scratch[TIME] = time;
+  const k = findKey(times);
   if (times[k] === time || track.interpolation === 'step') return copyKey(track, k, out, o);
   const dt = times[k + 1] - times[k];
   scratch[U] = (time - times[k]) / dt;
