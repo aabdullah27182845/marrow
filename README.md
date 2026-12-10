@@ -20,14 +20,14 @@ Marrow is not a renderer and not an authoring tool. It takes a skeleton and some
 
 ## Packages
 
-| Package          | What it does                                                             |
-| ---------------- | ------------------------------------------------------------------------ |
-| `@marrow/core`   | vec3, quat and mat4 maths, skeletons, poses, forward kinematics, skinning |
-| `@marrow/ik`     | Two-bone, CCD, FABRIK and look-at solvers, plus joint constraints         |
-| `@marrow/anim`   | Clips, sampling, blending, blend trees, state machines, retargeting       |
-| `@marrow/gltf`   | A small `.gltf` / `.glb` parser for skins and animations                 |
-| `@marrow/three`  | Connects Marrow skeletons to `THREE.SkinnedMesh`                         |
-| `@marrow/react`  | Hooks and providers that keep per-frame data out of React state          |
+| Package         | What it does                                                              |
+| --------------- | ------------------------------------------------------------------------- |
+| `@marrow/core`  | vec3, quat and mat4 maths, skeletons, poses, forward kinematics, skinning |
+| `@marrow/ik`    | Two-bone, CCD, FABRIK and look-at solvers, plus joint constraints         |
+| `@marrow/anim`  | Clips, sampling, blending, blend trees, state machines, retargeting       |
+| `@marrow/gltf`  | A small `.gltf` / `.glb` parser for skins and animations                  |
+| `@marrow/three` | Connects Marrow skeletons to `THREE.SkinnedMesh`                          |
+| `@marrow/react` | Hooks and providers that keep per-frame data out of React state           |
 
 There is also `apps/playground`, a Vite and React app for trying every feature in the browser.
 
@@ -70,7 +70,7 @@ function frame(time) {
 
 Marrow is being built in milestones. Each one must pass lint and tests before the next one starts.
 
-- [ ] **M0: Scaffold.** Monorepo, npm workspaces, ESLint, Prettier, Vitest, CI on Node 20 and 22, Changesets.
+- [x] **M0: Scaffold.** Monorepo, npm workspaces, ESLint, Prettier, Vitest, CI on Node 20 and 22, Changesets.
 - [ ] **M1: Maths and FK.** `vec3`, `quat`, `mat4`, `createSkeleton`, poses, `computeWorld`, `computeSkinMatrices`, and benchmarks for 100 and 10,000 bones.
 - [ ] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
 - [ ] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests.
@@ -89,7 +89,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 
 ## Contributing
 
-Marrow is at an early stage, and this is a good time to help shape it. `CONTRIBUTING.md` will cover setup, scripts and conventions once the M0 scaffold is in place. Until then, issues and discussions about the API are very welcome.
+Marrow is at an early stage, and this is a good time to help shape it. [CONTRIBUTING.md](./CONTRIBUTING.md) covers setup, scripts and conventions, and design decisions live in [`docs/adr/`](./docs/adr/). Issues and discussions about the API are very welcome.
 
 ```sh
 git clone git@github.com:aabdullah27182845/marrow.git
@@ -98,7 +98,7 @@ npm install
 npm run lint && npm test
 ```
 
-The commands above will start working once M0 is merged.
+You need Node 20.19 or newer.
 
 ## License
 
