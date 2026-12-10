@@ -7,7 +7,8 @@ describe('@marrow/gltf', () => {
     expect(typeof mod).toBe('object');
   });
 
-  it('has no runtime dependencies', () => {
-    expect(pkg.dependencies ?? {}).toEqual({});
+  it('depends only on other @marrow packages', () => {
+    const deps = Object.keys(pkg.dependencies ?? {});
+    expect(deps.every((name) => name.startsWith('@marrow/'))).toBe(true);
   });
 });

@@ -13,5 +13,8 @@
     "type": "git",
     "url": "git+https://github.com/aabdullah27182845/marrow.git",
     "directory": "packages/anim"
+  },
+  "devDependencies": {
+    "@marrow/core": "0.0.0"
   }
 }

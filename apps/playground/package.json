@@ -3,5 +3,21 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Interactive Vite + React playground for Marrow. Scaffolded in milestone M2."
+  "description": "Interactive Vite + React playground for Marrow.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@marrow/anim": "0.0.0",
+    "@marrow/core": "0.0.0",
+    "@marrow/gltf": "0.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0"
+  }
 }

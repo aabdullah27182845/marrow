@@ -9,9 +9,16 @@
   "files": [
     "src"
   ],
+  "scripts": {
+    "fixtures": "node scripts/write-fixtures.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aabdullah27182845/marrow.git",
     "directory": "packages/gltf"
+  },
+  "dependencies": {
+    "@marrow/anim": "0.0.0",
+    "@marrow/core": "0.0.0"
   }
 }
