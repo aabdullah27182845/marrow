@@ -40,6 +40,7 @@ packages/
 apps/
   playground/  Vite + React demo app
 docs/
+  brief.md  the original project brief: API contract and milestones
   adr/      architecture decision records
   ideas.md  ideas that are out of scope for the current milestone
 ```

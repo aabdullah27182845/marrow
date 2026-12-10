@@ -3,4 +3,3 @@ coverage
 dist
 package-lock.json
 .changeset/*.md
-AGENT_BRIEF.md
