@@ -1,0 +1,7 @@
+{
+  "name": "@marrow/playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Vite + React playground for Marrow. Scaffolded in milestone M2."
+}

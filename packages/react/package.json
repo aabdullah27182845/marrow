@@ -1,0 +1,20 @@
+{
+  "name": "@marrow/react",
+  "version": "0.0.0",
+  "description": "React bindings for Marrow.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.js",
+  "sideEffects": false,
+  "files": [
+    "src"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aabdullah27182845/marrow.git",
+    "directory": "packages/react"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  }
+}

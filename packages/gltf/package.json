@@ -1,0 +1,17 @@
+{
+  "name": "@marrow/gltf",
+  "version": "0.0.0",
+  "description": "Minimal zero-dependency glTF 2.0 loader for skins and animations.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.js",
+  "sideEffects": false,
+  "files": [
+    "src"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aabdullah27182845/marrow.git",
+    "directory": "packages/gltf"
+  }
+}
