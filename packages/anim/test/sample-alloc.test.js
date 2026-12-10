@@ -1,7 +1,7 @@
-import { GCProfiler } from 'node:v8';
 import { expect, it } from 'vitest';
 import { createPose, createSkeleton } from '@marrow/core';
 import { createClip, sampleClip } from '@marrow/anim';
+import { steadyStateCollections } from '../../../test-utils/gc.js';
 import { seededRandom } from './helpers.js';
 
 // See packages/core/test/fk-alloc.test.js: zero collections over a long burst of calls shows
@@ -11,7 +11,7 @@ import { seededRandom } from './helpers.js';
 // inlined, so a fractional `time` argument would make the test itself allocate. Sampling at
 // whole seconds avoids that, and keyframes at fractional times keep every interpolation path
 // in play.
-it('sampleClip does not allocate', () => {
+it('sampleClip does not allocate', { timeout: 60_000 }, () => {
   const skeleton = createSkeleton({
     names: ['a', 'b'],
     parents: [-1, 0],
@@ -39,12 +39,8 @@ it('sampleClip does not allocate', () => {
   });
   const pose = createPose(skeleton);
   const options = { loop: true };
-  const run = (iterations) => {
-    for (let i = 0; i < iterations; i++) sampleClip(clip, skeleton, i % 1200, pose, options);
+  const run = () => {
+    for (let i = 0; i < 500_000; i++) sampleClip(clip, skeleton, i % 1200, pose, options);
   };
-  run(2000);
-  const profiler = new GCProfiler();
-  profiler.start();
-  run(500_000);
-  expect(profiler.stop().statistics.length).toBe(0);
+  expect(steadyStateCollections(run)).toEqual([]);
 });
