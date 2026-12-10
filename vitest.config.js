@@ -11,6 +11,7 @@ export default defineConfig({
         'packages/core/src/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
         'packages/anim/src/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
         'packages/gltf/src/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
+        'packages/ik/src/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
       },
     },
   },

@@ -6,7 +6,12 @@ describe('@marrow/ik', () => {
     const mod = await import('@marrow/ik');
     expect(Object.keys(mod).sort()).toEqual([
       'ballConstraint',
+      'createIKScratch',
       'hingeConstraint',
+      'solveCCD',
+      'solveFABRIK',
+      'solveLookAt',
+      'solveTwoBone',
       'twistConstraint',
     ]);
   });
