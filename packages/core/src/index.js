@@ -1,2 +1,2 @@
-// Public API of @marrow/core. Implemented in milestone M1.
-export {};
+export * as vec3 from './vec3.js';
+export * as quat from './quat.js';
