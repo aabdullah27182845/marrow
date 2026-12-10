@@ -71,7 +71,7 @@ function frame(time) {
 Marrow is being built in milestones. Each one must pass lint and tests before the next one starts.
 
 - [x] **M0: Scaffold.** Monorepo, npm workspaces, ESLint, Prettier, Vitest, CI on Node 20 and 22, Changesets.
-- [ ] **M1: Maths and FK.** `vec3`, `quat`, `mat4`, `createSkeleton`, poses, `computeWorld`, `computeSkinMatrices`, and benchmarks for 100 and 10,000 bones.
+- [x] **M1: Maths and FK.** `vec3`, `quat`, `mat4`, `createSkeleton`, poses, `computeWorld`, `computeSkinMatrices`, and benchmarks for 100 and 10,000 bones.
 - [ ] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
 - [ ] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests.
 - [ ] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees and state machines with cross-fades.
