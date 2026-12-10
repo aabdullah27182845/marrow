@@ -12,3 +12,4 @@ Each file records one decision: the context, what was decided, and the consequen
 | [0006](./0006-internal-dependencies.md) | "Zero runtime dependencies" allows other Marrow packages  |
 | [0007](./0007-gltf-loader-scope.md)     | Scope and output of the glTF loader                       |
 | [0008](./0008-clip-sampling.md)         | Clip sampling semantics                                   |
+| [0009](./0009-ik-solvers.md)            | IK solver design                                          |

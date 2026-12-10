@@ -7,4 +7,5 @@ Ideas that are out of scope for the current milestone go here, so they are not l
 - **glTF: sparse accessors.** These are rare in skinned assets but valid glTF. The loader currently throws on them.
 - **glTF: an async `fetchGLTF(url)` helper** that resolves external `.bin` URIs relative to the file and then calls `loadGLTF`.
 - **Playground: GPU skinning.** The M2 playground skins on the CPU to keep the demo independent of Three's skeleton. The M6 adapter can switch it to `THREE.SkinnedMesh`.
+- **ik: make a CCD sweep linear in chain length.** Each CCD step updates every later joint, so a sweep costs time proportional to the chain length squared ([ADR 0009](./adr/0009-ik-solvers.md)). Updating later joints lazily, only when the sweep reaches them, would make it linear.
 - **anim: cache the last keyframe index per track** so sampling a playing clip skips the binary search in the common case. This needs a small per-player state object, which fits with the state machine work in M4.
