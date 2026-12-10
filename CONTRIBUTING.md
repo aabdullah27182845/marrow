@@ -17,15 +17,18 @@ The repository is an npm workspaces monorepo. `npm install` at the root links ev
 
 ## Scripts
 
-| Command              | What it does                                    |
-| -------------------- | ----------------------------------------------- |
-| `npm test`           | Runs every test once with Vitest                |
-| `npm run test:watch` | Runs Vitest in watch mode                       |
-| `npm run coverage`   | Runs the tests and writes a coverage report     |
-| `npm run bench`      | Runs the Vitest benchmarks (`*.bench.js` files) |
-| `npm run lint`       | Runs ESLint and checks Prettier formatting      |
-| `npm run format`     | Rewrites files with Prettier and ESLint `--fix` |
-| `npm run changeset`  | Records a change for the next release changelog |
+| Command                               | What it does                                    |
+| ------------------------------------- | ----------------------------------------------- |
+| `npm test`                            | Runs every test once with Vitest                |
+| `npm run test:watch`                  | Runs Vitest in watch mode                       |
+| `npm run coverage`                    | Runs the tests and writes a coverage report     |
+| `npm run bench`                       | Runs the Vitest benchmarks (`*.bench.js` files) |
+| `npm run lint`                        | Runs ESLint and checks Prettier formatting      |
+| `npm run format`                      | Rewrites files with Prettier and ESLint `--fix` |
+| `npm run changeset`                   | Records a change for the next release changelog |
+| `npm run dev -w @marrow/playground`   | Starts the playground at http://localhost:5173  |
+| `npm run build -w @marrow/playground` | Builds the playground as a static site          |
+| `npm run fixtures -w @marrow/gltf`    | Regenerates the glTF test fixtures              |
 
 ## Layout
 
@@ -52,7 +55,7 @@ Each package ships its `src/` folder directly. There is no build step. The publi
 - **Plain JavaScript, ES2022 modules.** No TypeScript and no `.ts` or `.tsx` files. React files use `.jsx`.
 - **JSDoc on every exported function**, with `@param` and `@returns`. A `// @ts-check` comment at the top of a file turns on editor type checking. It is allowed but never required.
 - **Every exported function has at least one test.**
-- `core`, `ik`, `anim` and `gltf` have **zero runtime dependencies**.
+- `core`, `ik`, `anim` and `gltf` have **no third-party runtime dependencies**. They may depend on each other ([ADR 0006](./docs/adr/0006-internal-dependencies.md)).
 - Do not add a dependency without a one-line reason in the pull request description. Prefer none.
 
 ## Conventions

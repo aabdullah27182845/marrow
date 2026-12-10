@@ -12,7 +12,7 @@ Marrow is not a renderer and not an authoring tool. It takes a skeleton and some
 
 ## Why Marrow
 
-- **Framework-agnostic core.** The maths, IK, animation and glTF packages have **zero runtime dependencies**. Three.js and React are only used by their own adapter packages.
+- **Framework-agnostic core.** The maths, IK, animation and glTF packages have **no third-party runtime dependencies**. Three.js and React are only used by their own adapter packages.
 - **Built for the frame loop.** Per-frame functions take an `out` argument and allocate nothing, so the garbage collector stays out of your way.
 - **Typed arrays all the way down.** Poses, matrices and keyframes are stored in `Float32Array` and `Int16Array`.
 - **glTF conventions.** Y is up, -Z is forward, quaternions are `[x, y, z, w]`, matrices are column-major, and units are metres and radians. Assets from Blender, Mixamo and most other tools work without conversion.
@@ -33,7 +33,7 @@ There is also `apps/playground`, a Vite and React app for trying every feature i
 
 ## A taste of the API
 
-This is the planned API, so it is not runnable yet.
+Loading, sampling, forward kinematics and skinning work today. `solveTwoBone` arrives with the IK milestone (M3).
 
 ```js
 import { createSkeleton, createPose, computeWorld, computeSkinMatrices } from '@marrow/core';
@@ -72,7 +72,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 
 - [x] **M0: Scaffold.** Monorepo, npm workspaces, ESLint, Prettier, Vitest, CI on Node 20 and 22, Changesets.
 - [x] **M1: Maths and FK.** `vec3`, `quat`, `mat4`, `createSkeleton`, poses, `computeWorld`, `computeSkinMatrices`, and benchmarks for 100 and 10,000 bones.
-- [ ] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
+- [x] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
 - [ ] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests.
 - [ ] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees and state machines with cross-fades.
 - [ ] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping.
@@ -96,6 +96,7 @@ git clone git@github.com:aabdullah27182845/marrow.git
 cd marrow
 npm install
 npm run lint && npm test
+npm run dev -w @marrow/playground   # open the playground at http://localhost:5173
 ```
 
 You need Node 20.19 or newer.
