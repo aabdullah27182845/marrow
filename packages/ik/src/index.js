@@ -1,2 +1,1 @@
-// Public API of @marrow/ik. Implemented in milestone M3.
-export {};
+export { hingeConstraint, ballConstraint, twistConstraint } from './constraints.js';
