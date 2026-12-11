@@ -74,7 +74,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 - [x] **M1: Maths and FK.** `vec3`, `quat`, `mat4`, `createSkeleton`, poses, `computeWorld`, `computeSkinMatrices`, and benchmarks for 100 and 10,000 bones.
 - [x] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
 - [x] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests, and an IK mode in the playground.
-- [ ] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees and state machines with cross-fades.
+- [x] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees, state machines with cross-fades, and blending demos in the playground.
 - [ ] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping.
 - [ ] **M6: Adapters.** Three.js bridge (checked against `THREE.Skeleton` with golden tests) and React hooks.
 - [ ] **M7: Release prep.** Docs, benchmark tables, seeded good-first issues, and `v0.1.0`.
