@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { BlendPanel } from './BlendPanel.jsx';
 import { ClipPanel } from './ClipPanel.jsx';
 import { IKPanel } from './IKPanel.jsx';
 import { createViewport } from './viewport.js';
@@ -6,17 +7,36 @@ import { createViewport } from './viewport.js';
 const MODES = [
   { id: 'clip', label: 'Clips' },
   { id: 'ik', label: 'IK' },
+  { id: 'blend', label: 'Blending' },
 ];
+
+function initialMode() {
+  const hash = window.location.hash.slice(1);
+  return MODES.some((m) => m.id === hash) ? hash : 'clip';
+}
+
+/** Writes a status line, touching the DOM only when the text changes. */
+function setStatus(element, text, tone) {
+  if (!element || element.textContent === text) return;
+  element.textContent = text;
+  element.dataset.tone = tone;
+}
+
+function describeMachine({ state, previous, weight }) {
+  if (!previous) return `State: ${state}`;
+  return `Fading ${previous} → ${state} (${Math.round(weight * 100)}%)`;
+}
 
 export default function App() {
   const canvasRef = useRef(null);
   const viewportRef = useRef(null);
   const timeLabelRef = useRef(null);
   const scrubRef = useRef(null);
-  const statusRef = useRef(null);
-  const [mode, setMode] = useState(() => (window.location.hash === '#ik' ? 'ik' : 'clip'));
+  const ikStatusRef = useRef(null);
+  const blendStatusRef = useRef(null);
+  const [mode, setMode] = useState(initialMode);
   // Null until the viewport exists; the panels write into its settings when they mount.
-  const [ik, setIK] = useState(null);
+  const [demos, setDemos] = useState(null);
   const [showMesh, setShowMesh] = useState(true);
   const [showBones, setShowBones] = useState(true);
 
@@ -31,25 +51,33 @@ export default function App() {
           scrubRef.current.value = String(time);
         }
       },
-      onReached(reached) {
-        if (!statusRef.current || statusRef.current.dataset.reached === String(reached)) return;
-        statusRef.current.textContent = reached ? 'Target reached' : 'Target not reached';
-        statusRef.current.dataset.reached = String(reached);
+      onStatus(demo, status) {
+        if (demo === 'ik') {
+          const text = status ? 'Target reached' : 'Target not reached';
+          setStatus(ikStatusRef.current, text, status ? 'good' : 'bad');
+        } else {
+          setStatus(blendStatusRef.current, describeMachine(status), 'neutral');
+        }
       },
     });
     viewportRef.current = viewport;
-    setIK({ ...viewport.settings.ik });
+    setDemos({ ik: { ...viewport.settings.ik }, blend: { ...viewport.settings.blend } });
     return () => viewport.dispose();
   }, []);
 
   useEffect(() => {
     Object.assign(viewportRef.current.settings, { mode, showMesh, showBones });
-    window.history.replaceState(null, '', mode === 'ik' ? '#ik' : window.location.pathname);
+    const url = mode === 'clip' ? window.location.pathname : `#${mode}`;
+    window.history.replaceState(null, '', url);
   }, [mode, showMesh, showBones]);
 
   useEffect(() => {
-    if (ik) Object.assign(viewportRef.current.settings.ik, ik);
-  }, [ik]);
+    if (!demos) return;
+    Object.assign(viewportRef.current.settings.ik, demos.ik);
+    Object.assign(viewportRef.current.settings.blend, demos.blend);
+  }, [demos]);
+
+  const change = (demo) => (patch) => setDemos((d) => ({ ...d, [demo]: { ...d[demo], ...patch } }));
 
   return (
     <div className="app">
@@ -74,7 +102,7 @@ export default function App() {
           ))}
         </div>
 
-        {ik && (
+        {demos && (
           <>
             <div hidden={mode !== 'clip'}>
               <ClipPanel
@@ -84,10 +112,14 @@ export default function App() {
               />
             </div>
             <div hidden={mode !== 'ik'}>
-              <IKPanel
-                settings={ik}
-                onChange={(patch) => setIK((s) => ({ ...s, ...patch }))}
-                statusRef={statusRef}
+              <IKPanel settings={demos.ik} onChange={change('ik')} statusRef={ikStatusRef} />
+            </div>
+            <div hidden={mode !== 'blend'}>
+              <BlendPanel
+                settings={demos.blend}
+                clipNames={viewportRef.current.demoClips}
+                onChange={change('blend')}
+                statusRef={blendStatusRef}
               />
             </div>
           </>

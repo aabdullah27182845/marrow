@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createBlendScene } from './blend-scene.js';
 import { createIKScene } from './ik-scene.js';
 import { createRigView } from './rig-view.js';
 
@@ -7,14 +8,18 @@ import { createRigView } from './rig-view.js';
  * Owns the Three.js renderer and the animation loop. React writes into `settings`; the loop
  * reads it every frame and reports through the callbacks, so per-frame values never go through
  * React state.
+ *
+ * Clip mode plays the loaded asset. The other modes are demo scenes with their own settings
+ * under `settings[mode]`.
  * @param {HTMLCanvasElement} canvas
  * @param {{
  *   onFrame: (time: number, duration: number) => void,
- *   onReached: (reached: boolean) => void,
- * }} callbacks Called every frame: `onFrame` with the clip clock in clip mode, `onReached` with
- *   the IK result in IK mode.
+ *   onStatus: (mode: 'ik' | 'blend', status: any) => void,
+ * }} callbacks Called every frame: `onFrame` with the clip clock in clip mode, `onStatus` with
+ *   the demo scene's result in the other modes (whether IK reached its target, or the state
+ *   machine's state).
  */
-export function createViewport(canvas, { onFrame, onReached }) {
+export function createViewport(canvas, { onFrame, onStatus }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -48,8 +53,15 @@ export function createViewport(canvas, { onFrame, onReached }) {
       usePole: true,
       maxAngle: Math.PI,
       animate: false,
-      showMesh: true,
-      showBones: true,
+    },
+    blend: {
+      demo: 'two-clip',
+      clipA: 'walk',
+      clipB: 'run',
+      weight: 0.5,
+      upperBodyOnly: false,
+      speed: 1,
+      waveRequests: 0,
     },
   };
   let rig = null;
@@ -58,7 +70,11 @@ export function createViewport(canvas, { onFrame, onReached }) {
   let last = performance.now();
   let frame = 0;
   let mode = '';
-  const ik = createIKScene(scene, camera, canvas, controls);
+  const scenes = {
+    ik: createIKScene(scene, camera, canvas, controls),
+    blend: createBlendScene(scene),
+  };
+  const demoClips = scenes.blend.clipNames;
 
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
@@ -75,10 +91,12 @@ export function createViewport(canvas, { onFrame, onReached }) {
     last = now;
     if (settings.mode !== mode) switchMode(settings.mode);
 
-    if (mode === 'ik') {
-      settings.ik.showMesh = settings.showMesh;
-      settings.ik.showBones = settings.showBones;
-      onReached(ik.update(settings.ik, dt));
+    const demo = scenes[mode];
+    if (demo) {
+      const own = settings[mode];
+      own.showMesh = settings.showMesh;
+      own.showBones = settings.showBones;
+      onStatus(mode, demo.update(own, dt));
     } else {
       const clip = asset?.clips[settings.clipIndex];
       const duration = clip ? clip.duration : 0;
@@ -101,9 +119,9 @@ export function createViewport(canvas, { onFrame, onReached }) {
   /** @param {string} next */
   function switchMode(next) {
     mode = next;
-    ik.setActive(mode === 'ik');
-    if (rig) rig.group.visible = mode !== 'ik';
-    const bounds = mode === 'ik' ? ik.bounds : rig?.bounds;
+    for (const [name, demo] of Object.entries(scenes)) demo.setActive(name === mode);
+    if (rig) rig.group.visible = mode === 'clip';
+    const bounds = scenes[mode] ? scenes[mode].bounds : rig?.bounds;
     if (bounds) frameBounds(bounds);
   }
 
@@ -128,8 +146,8 @@ export function createViewport(canvas, { onFrame, onReached }) {
     rig = createRigView(next);
     scene.add(rig.group);
     time = 0;
-    rig.group.visible = mode !== 'ik';
-    if (mode !== 'ik') frameBounds(rig.bounds);
+    rig.group.visible = mode === 'clip';
+    if (mode === 'clip') frameBounds(rig.bounds);
   }
 
   /** @param {number} t Seconds. */
@@ -140,10 +158,10 @@ export function createViewport(canvas, { onFrame, onReached }) {
   function dispose() {
     cancelAnimationFrame(frame);
     rig?.dispose();
-    ik.dispose();
+    for (const demo of Object.values(scenes)) demo.dispose();
     controls.dispose();
     renderer.dispose();
   }
 
-  return { settings, setAsset, seek, dispose };
+  return { settings, demoClips, setAsset, seek, dispose };
 }
