@@ -4,7 +4,11 @@ import { sampleTrack } from './interpolate.js';
 
 /** @typedef {import('./clip.js').Clip} Clip */
 
-const clock = new Float64Array(1);
+/**
+ * `clock[0]` is the time `sampleClipAtClock` samples at. Internal callers write the time here
+ * instead of passing it, because V8 boxes fractional arguments to calls it does not inline.
+ */
+export const clock = new Float64Array(1);
 
 /**
  * Samples a clip into a pose. Only animated channels are written; call `resetToBind` first if
@@ -19,9 +23,20 @@ const clock = new Float64Array(1);
  * @returns {typeof pose} pose
  */
 export function sampleClip(clip, skeleton, time, pose, options) {
-  const loop = options === undefined || options.loop !== false;
-  const duration = clip.duration;
   clock[0] = time;
+  return sampleClipAtClock(clip, skeleton, pose, options === undefined || options.loop !== false);
+}
+
+/**
+ * `sampleClip` at the time in `clock[0]`, which it may overwrite.
+ * @param {Clip} clip
+ * @param {{ boneCount: number, indexOf(name: string): number }} skeleton
+ * @param {{ translations: Float32Array, rotations: Float32Array, scales: Float32Array }} pose
+ * @param {boolean} loop
+ * @returns {typeof pose} pose
+ */
+export function sampleClipAtClock(clip, skeleton, pose, loop) {
+  const duration = clip.duration;
   if (loop && duration > 0) {
     clock[0] %= duration;
     if (clock[0] < 0) clock[0] += duration;
