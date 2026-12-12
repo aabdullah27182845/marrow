@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createBlendScene } from './blend-scene.js';
 import { createIKScene } from './ik-scene.js';
+import { createRetargetScene } from './retarget-scene.js';
 import { createRigView } from './rig-view.js';
 
 /**
@@ -14,10 +15,10 @@ import { createRigView } from './rig-view.js';
  * @param {HTMLCanvasElement} canvas
  * @param {{
  *   onFrame: (time: number, duration: number) => void,
- *   onStatus: (mode: 'ik' | 'blend', status: any) => void,
+ *   onStatus: (mode: 'ik' | 'blend' | 'retarget', status: any) => void,
  * }} callbacks Called every frame: `onFrame` with the clip clock in clip mode, `onStatus` with
- *   the demo scene's result in the other modes (whether IK reached its target, or the state
- *   machine's state).
+ *   the demo scene's result in the other modes (whether IK reached its target, the state
+ *   machine's state, or null for retargeting).
  */
 export function createViewport(canvas, { onFrame, onStatus }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -63,6 +64,11 @@ export function createViewport(canvas, { onFrame, onStatus }) {
       speed: 1,
       waveRequests: 0,
     },
+    retarget: {
+      clip: 'walk',
+      naive: false,
+      speed: 1,
+    },
   };
   let rig = null;
   let asset = null;
@@ -73,8 +79,10 @@ export function createViewport(canvas, { onFrame, onStatus }) {
   const scenes = {
     ik: createIKScene(scene, camera, canvas, controls),
     blend: createBlendScene(scene),
+    retarget: createRetargetScene(scene),
   };
   const demoClips = scenes.blend.clipNames;
+  const boneMap = scenes.retarget.boneMap;
 
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
@@ -163,5 +171,5 @@ export function createViewport(canvas, { onFrame, onStatus }) {
     renderer.dispose();
   }
 
-  return { settings, demoClips, setAsset, seek, dispose };
+  return { settings, demoClips, boneMap, setAsset, seek, dispose };
 }

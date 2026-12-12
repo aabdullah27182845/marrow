@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { BlendPanel } from './BlendPanel.jsx';
 import { ClipPanel } from './ClipPanel.jsx';
 import { IKPanel } from './IKPanel.jsx';
+import { RetargetPanel } from './RetargetPanel.jsx';
 import { createViewport } from './viewport.js';
 
 const MODES = [
   { id: 'clip', label: 'Clips' },
   { id: 'ik', label: 'IK' },
   { id: 'blend', label: 'Blending' },
+  { id: 'retarget', label: 'Retarget' },
 ];
 
 function initialMode() {
@@ -55,13 +57,17 @@ export default function App() {
         if (demo === 'ik') {
           const text = status ? 'Target reached' : 'Target not reached';
           setStatus(ikStatusRef.current, text, status ? 'good' : 'bad');
-        } else {
+        } else if (demo === 'blend') {
           setStatus(blendStatusRef.current, describeMachine(status), 'neutral');
         }
       },
     });
     viewportRef.current = viewport;
-    setDemos({ ik: { ...viewport.settings.ik }, blend: { ...viewport.settings.blend } });
+    setDemos({
+      ik: { ...viewport.settings.ik },
+      blend: { ...viewport.settings.blend },
+      retarget: { ...viewport.settings.retarget },
+    });
     return () => viewport.dispose();
   }, []);
 
@@ -75,6 +81,7 @@ export default function App() {
     if (!demos) return;
     Object.assign(viewportRef.current.settings.ik, demos.ik);
     Object.assign(viewportRef.current.settings.blend, demos.blend);
+    Object.assign(viewportRef.current.settings.retarget, demos.retarget);
   }, [demos]);
 
   const change = (demo) => (patch) => setDemos((d) => ({ ...d, [demo]: { ...d[demo], ...patch } }));
@@ -120,6 +127,14 @@ export default function App() {
                 clipNames={viewportRef.current.demoClips}
                 onChange={change('blend')}
                 statusRef={blendStatusRef}
+              />
+            </div>
+            <div hidden={mode !== 'retarget'}>
+              <RetargetPanel
+                settings={demos.retarget}
+                clipNames={viewportRef.current.demoClips}
+                boneMap={viewportRef.current.boneMap}
+                onChange={change('retarget')}
               />
             </div>
           </>

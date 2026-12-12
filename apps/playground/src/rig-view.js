@@ -10,8 +10,9 @@ const BONE_COLOR = 0xffb347;
  * Everything per frame goes through preallocated buffers. `update` poses the rig from a clip;
  * callers that pose `pose` themselves call `draw` instead.
  * @param {ReturnType<typeof import('@marrow/gltf').loadGLTF>} asset
+ * @param {{ color?: number }} [options] Mesh colour.
  */
-export function createRigView(asset) {
+export function createRigView(asset, { color = 0x9fb8d6 } = {}) {
   const group = new THREE.Group();
   const skeleton = asset.skeletons[0];
   const pose = skeleton ? createPose(skeleton) : null;
@@ -19,7 +20,7 @@ export function createRigView(asset) {
   const skin = skeleton ? new Float32Array(16 * skeleton.boneCount) : null;
 
   const material = new THREE.MeshStandardMaterial({
-    color: 0x9fb8d6,
+    color,
     roughness: 0.55,
     metalness: 0.05,
     side: THREE.DoubleSide,
