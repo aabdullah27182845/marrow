@@ -1,6 +1,6 @@
 # @marrow/anim
 
-Animation clips, sampling, blending, additive layers, masks, 1D blend trees and state machines with cross-fades. Retargeting arrives in M5. No runtime dependencies.
+Animation clips, sampling, blending, additive layers, masks, 1D blend trees and state machines with cross-fades, and retargeting between skeletons. No runtime dependencies.
 
 ```js
 import { createPose, resetToBind } from '@marrow/core';
@@ -59,6 +59,15 @@ function frame(dt) {
 }
 ```
 
+## Retargeting
+
+```js
+import { autoBoneMap, createRetargeter } from '@marrow/anim';
+
+const retarget = createRetargeter(source, target, autoBoneMap(source, target));
+retarget.apply(sourcePose, targetPose); // every frame, after posing the source
+```
+
 ## API
 
 | Export                                                      | Notes                                                                                                     |
@@ -72,6 +81,9 @@ function frame(dt) {
 | `createMask(skeleton, bones, opts?)`                        | A mask with weight 1 on the named bones and, by default, their descendants                                |
 | `createBlendTree1D({ clips, thresholds, sync })`            | `.evaluate(param, time, skeleton, out)` and `.duration(param)`                                            |
 | `createStateMachine({ states, transitions, defaultState })` | `.update(dt, params, skeleton, out)`, `.reset(name?)`, `.state`, `.previousState`, `.fadeWeight`, `.time` |
+| `createRetargeter(source, target, boneMap)`                 | `.apply(sourcePose, targetPose)` writes every target bone                                                 |
+| `autoBoneMap(source, target)`                               | Matches bones by body part: `{ sourceName: targetName }`                                                  |
+| `canonicalBone(name)`                                       | The body part a name describes, such as `'left.forearm'`, or `null`                                       |
 
 - Every per-frame function is allocation-free after its first call for a skeleton, and every pose function allows `out` to be one of its inputs.
 - `values` holds 3 numbers per keyframe for translation and scale, and 4 for rotation (`[x, y, z, w]`).
@@ -80,4 +92,4 @@ function frame(dt) {
 - With `sync: true`, a blend tree's `time` is a phase in cycles: advance it by `dt / tree.duration(param)`. State machines do this for you.
 - Transitions fire in order, first match wins. `from: '*'` matches any other state. `exitTime` is measured in cycles of the source state. An interrupted fade freezes its current blend and fades from that.
 
-See [ADR 0008](../../docs/adr/0008-clip-sampling.md) for clip sampling edge cases and [ADR 0010](../../docs/adr/0010-blending-and-state-machines.md) for blending and state machine semantics.
+See [ADR 0008](../../docs/adr/0008-clip-sampling.md) for clip sampling edge cases and [ADR 0010](../../docs/adr/0010-blending-and-state-machines.md) for blending and state machine semantics. [docs/retargeting.md](../../docs/retargeting.md) explains retargeting and its limitations.

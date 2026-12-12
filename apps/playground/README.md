@@ -1,10 +1,11 @@
 # Marrow playground
 
-A Vite and React app for trying Marrow in the browser, with three modes.
+A Vite and React app for trying Marrow in the browser, with four modes.
 
 - **Clips** loads the generated tentacle asset with `@marrow/gltf`, samples the selected clip with `@marrow/anim`, runs forward kinematics and skinning matrices with `@marrow/core`, and draws the result with Three.js.
 - **IK** builds a nine-joint tentacle in code (`src/tentacle.js`) and solves it toward a target you drag with a gizmo, using `@marrow/ik`. Open it directly at `/#ik`.
 - **Blending** plays procedural idle, walk, run and wave clips (`src/biped-clips.js`) on a blocky biped built in code (`src/biped.js`), mixed with `@marrow/anim`'s blending functions. Open it directly at `/#blend`.
+- **Retarget** plays those clips on the biped and retargets them, with `@marrow/anim`'s `autoBoneMap` and `createRetargeter`, onto a second biped with longer legs, a shorter torso, Mixamo bone names and bones that point along their local +Y. Open it directly at `/#retarget`.
 
 Skinning runs on the CPU in `src/skinning.js`.
 
@@ -23,5 +24,7 @@ Blending mode has three demos:
 - **Two clips** blends any two clips with a slider. A mask option limits clip B to the spine and everything above it, so the figure can wave while its legs keep walking.
 - **Blend tree** is a 1D blend tree of idle, walk and run on a speed slider. The clips play in step, so the feet stay in phase as the speed changes.
 - **State machine** cross-fades between idle and the walk/run tree as the speed crosses 0.1 m/s. The Wave button plays a one-shot wave the next time the figure is idle, and it returns to idle when the wave ends. A status line shows the current state and any cross-fade in progress.
+
+In retarget mode the panel picks the clip and speed and lists the bones `autoBoneMap` matched. A toggle copies local rotations and the hips translation straight across instead of retargeting, which folds the second character up and sinks it into the floor.
 
 Per-frame work stays out of React state. The animation loop in `src/viewport.js` reads a settings object that React writes to, and updates the time, reached and state readouts through refs. The IK demo (`src/ik-demo.js`) builds its solver options once and updates them in place, so solving every frame allocates nothing.

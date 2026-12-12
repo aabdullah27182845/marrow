@@ -14,3 +14,4 @@ Each file records one decision: the context, what was decided, and the consequen
 | [0008](./0008-clip-sampling.md)               | Clip sampling semantics                                   |
 | [0009](./0009-ik-solvers.md)                  | IK solver design                                          |
 | [0010](./0010-blending-and-state-machines.md) | Blending, blend trees and state machines                  |
+| [0011](./0011-retargeting.md)                 | Retargeting                                               |

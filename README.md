@@ -75,7 +75,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 - [x] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
 - [x] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests, and an IK mode in the playground.
 - [x] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees, state machines with cross-fades, and blending demos in the playground.
-- [ ] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping.
+- [x] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping, and a retargeting demo in the playground. Limitations are in [docs/retargeting.md](./docs/retargeting.md).
 - [ ] **M6: Adapters.** Three.js bridge (checked against `THREE.Skeleton` with golden tests) and React hooks.
 - [ ] **M7: Release prep.** Docs, benchmark tables, seeded good-first issues, and `v0.1.0`.
 
