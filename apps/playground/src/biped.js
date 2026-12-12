@@ -1,82 +1,161 @@
-import { createSkeleton } from '@marrow/core';
+import { createSkeleton, quat } from '@marrow/core';
+import { addBox } from './box.js';
 
-// name, parent, bind translation. The figure faces +Z with its left side on +X.
+// name, parent, Mixamo name. The figure faces +Z with its left side on +X.
 const BONES = [
-  ['hips', null, [0, 0.95, 0]],
-  ['spine', 'hips', [0, 0.18, 0]],
-  ['chest', 'spine', [0, 0.22, 0]],
-  ['head', 'chest', [0, 0.24, 0]],
-  ['upperArmL', 'chest', [0.2, 0.16, 0]],
-  ['forearmL', 'upperArmL', [0, -0.27, 0]],
-  ['handL', 'forearmL', [0, -0.25, 0]],
-  ['upperArmR', 'chest', [-0.2, 0.16, 0]],
-  ['forearmR', 'upperArmR', [0, -0.27, 0]],
-  ['handR', 'forearmR', [0, -0.25, 0]],
-  ['thighL', 'hips', [0.1, -0.04, 0]],
-  ['shinL', 'thighL', [0, -0.43, 0]],
-  ['footL', 'shinL', [0, -0.42, 0]],
-  ['thighR', 'hips', [-0.1, -0.04, 0]],
-  ['shinR', 'thighR', [0, -0.43, 0]],
-  ['footR', 'shinR', [0, -0.42, 0]],
+  ['hips', null, 'Hips'],
+  ['spine', 'hips', 'Spine'],
+  ['chest', 'spine', 'Spine1'],
+  ['head', 'chest', 'Head'],
+  ['upperArmL', 'chest', 'LeftArm'],
+  ['forearmL', 'upperArmL', 'LeftForeArm'],
+  ['handL', 'forearmL', 'LeftHand'],
+  ['upperArmR', 'chest', 'RightArm'],
+  ['forearmR', 'upperArmR', 'RightForeArm'],
+  ['handR', 'forearmR', 'RightHand'],
+  ['thighL', 'hips', 'LeftUpLeg'],
+  ['shinL', 'thighL', 'LeftLeg'],
+  ['footL', 'shinL', 'LeftFoot'],
+  ['thighR', 'hips', 'RightUpLeg'],
+  ['shinR', 'thighR', 'RightLeg'],
+  ['footR', 'shinR', 'RightFoot'],
 ];
+const KEYS = BONES.map(([name]) => name);
+const PARENT = BONES.map(([, parent]) => (parent === null ? -1 : KEYS.indexOf(parent)));
 
-// One box per bone, from a point to a point in bind-pose world space, with its thickness.
-const BOXES = [
-  ['hips', [0, 0.88, 0], [0, 1.08, 0], 0.3, 0.18],
-  ['spine', [0, 1.1, 0], [0, 1.33, 0], 0.27, 0.16],
-  ['chest', [0, 1.33, 0], [0, 1.55, 0], 0.36, 0.2],
-  ['head', [0, 1.6, 0.01], [0, 1.84, 0.01], 0.18, 0.2],
-  ['upperArmL', [0.22, 1.5, 0], [0.22, 1.25, 0], 0.08, 0.08],
-  ['forearmL', [0.22, 1.24, 0], [0.22, 1.01, 0], 0.07, 0.07],
-  ['handL', [0.22, 1.0, 0], [0.22, 0.9, 0], 0.06, 0.08],
-  ['upperArmR', [-0.22, 1.5, 0], [-0.22, 1.25, 0], 0.08, 0.08],
-  ['forearmR', [-0.22, 1.24, 0], [-0.22, 1.01, 0], 0.07, 0.07],
-  ['handR', [-0.22, 1.0, 0], [-0.22, 0.9, 0], 0.06, 0.08],
-  ['thighL', [0.1, 0.9, 0], [0.1, 0.49, 0], 0.12, 0.12],
-  ['shinL', [0.1, 0.48, 0], [0.1, 0.08, 0], 0.09, 0.09],
-  ['footL', [0.1, 0.04, -0.05], [0.1, 0.04, 0.17], 0.09, 0.07],
-  ['thighR', [-0.1, 0.9, 0], [-0.1, 0.49, 0], 0.12, 0.12],
-  ['shinR', [-0.1, 0.48, 0], [-0.1, 0.08, 0], 0.09, 0.09],
-  ['footR', [-0.1, 0.04, -0.05], [-0.1, 0.04, 0.17], 0.09, 0.07],
-];
+/** Where each bone's local +Y points when `alongBones` is set: toward a child, or a direction. */
+const AIM = {
+  hips: 'spine',
+  spine: 'chest',
+  chest: 'head',
+  head: [0, 1, 0],
+  upperArm: 'forearm',
+  forearm: 'hand',
+  hand: [0, -1, 0],
+  thigh: 'shin',
+  shin: 'foot',
+  foot: [0, 0, 1],
+};
 
 /**
- * A procedural blocky biped for the blending demos: 16 bones, one box rigidly skinned to each.
- * Returned in the same shape as `loadGLTF` (without clips), so the rig view can draw it.
+ * @typedef {object} BipedOptions
+ * @property {{ leg?: number, torso?: number, arm?: number, shoulders?: number, bulk?: number }} [proportions]
+ *   Multipliers for leg, torso and arm length, shoulder width and limb thickness (default 1).
+ * @property {'marrow' | 'mixamo'} [naming] `upperArmL`-style names, or Mixamo's
+ *   `mixamorig:LeftArm` style.
+ * @property {boolean} [alongBones] Give every bone a rest rotation that points its local +Y
+ *   along the bone, as many exported rigs do. Otherwise every rest rotation is the identity.
  */
-export function createBiped() {
-  const names = BONES.map(([name]) => name);
-  const skeleton = createSkeleton({
-    names,
-    parents: BONES.map(([, parent]) => (parent === null ? -1 : names.indexOf(parent))),
-    bindTranslations: BONES.flatMap(([, , t]) => t),
-    bindRotations: BONES.flatMap(() => [0, 0, 0, 1]),
+
+/**
+ * A procedural blocky biped: 16 bones, one box rigidly skinned to each, standing on the ground
+ * with arms hanging down. Returned in the same shape as `loadGLTF` (without clips), so the rig
+ * view can draw it. The playground's clips are authored for the default options.
+ * @param {BipedOptions} [options]
+ */
+export function createBiped({ proportions = {}, naming = 'marrow', alongBones = false } = {}) {
+  const { leg = 1, torso = 1, arm = 1, shoulders = 1, bulk = 1 } = proportions;
+  const offset = (key) => {
+    const x = key.endsWith('R') ? -1 : 1;
+    const part = key.replace(/[LR]$/, '');
+    const table = {
+      hips: [0, 0.1 + 0.85 * leg, 0],
+      spine: [0, 0.18 * torso, 0],
+      chest: [0, 0.22 * torso, 0],
+      head: [0, 0.24 * torso, 0],
+      upperArm: [0.2 * shoulders * x, 0.16 * torso, 0],
+      forearm: [0, -0.27 * arm, 0],
+      hand: [0, -0.25 * arm, 0],
+      thigh: [0.1 * x, -0.04, 0],
+      shin: [0, -0.43 * leg, 0],
+      foot: [0, -0.42 * leg, 0],
+    };
+    return table[part];
+  };
+  /** @type {number[][]} Bind-pose joint positions in world space. */
+  const at = [];
+  KEYS.forEach((key, i) => {
+    const base = PARENT[i] < 0 ? [0, 0, 0] : at[PARENT[i]];
+    at.push(base.map((c, k) => c + offset(key)[k]));
   });
+
+  const rest = KEYS.map((key, i) => (alongBones ? aim(key, i, at) : [0, 0, 0, 1]));
+  const bindTranslations = [];
+  const bindRotations = [];
+  KEYS.forEach((_, i) => {
+    const p = PARENT[i];
+    const inverse = quat.invert([0, 0, 0, 1], p < 0 ? [0, 0, 0, 1] : rest[p]);
+    const delta = p < 0 ? at[i] : at[i].map((c, k) => c - at[p][k]);
+    bindTranslations.push(...quat.rotateVec3([0, 0, 0], inverse, delta));
+    bindRotations.push(...quat.multiply([0, 0, 0, 1], inverse, rest[i]));
+  });
+  const skeleton = createSkeleton({
+    names: BONES.map(([key, , mixamo]) => (naming === 'mixamo' ? `mixamorig:${mixamo}` : key)),
+    parents: PARENT,
+    bindTranslations,
+    bindRotations,
+  });
+  const primitive = bodyMesh(at, { bulk, torso, arm });
+  return { skeleton, meshes: [{ name: 'Biped', skin: 0, primitives: [primitive] }] };
+}
+
+/** The world rest rotation that points bone `i`'s local +Y along `AIM`. */
+function aim(key, i, at) {
+  const side = key.match(/[LR]$/)?.[0] ?? '';
+  const target = AIM[key.replace(/[LR]$/, '')];
+  const d = Array.isArray(target)
+    ? target
+    : at[KEYS.indexOf(target + side)].map((c, k) => c - at[i][k]);
+  const length = Math.hypot(...d);
+  return quat.fromUnitVectors(
+    [0, 0, 0, 1],
+    [0, 1, 0],
+    d.map((c) => c / length),
+  );
+}
+
+/** One box per bone, between two points near its joints in bind-pose world space. */
+function bodyMesh(at, { bulk, torso, arm }) {
+  const near = (key, dy, dx = 0, dz = 0) => {
+    const [x, y, z] = at[KEYS.indexOf(key)];
+    return [x + dx, y + dy, z + dz];
+  };
+  const boxes = [
+    ['hips', near('hips', -0.07), near('spine', -0.05), 0.3, 0.18],
+    ['spine', near('spine', -0.03), near('chest', -0.02), 0.27, 0.16],
+    ['chest', near('chest', -0.02), near('head', -0.04), 0.36, 0.2],
+    ['head', near('head', 0.01, 0, 0.01), near('head', 0.01 + 0.24 * torso, 0, 0.01), 0.18, 0.2],
+  ];
+  for (const [s, x] of [
+    ['L', 0.02],
+    ['R', -0.02],
+  ]) {
+    boxes.push(
+      [`upperArm${s}`, near(`upperArm${s}`, -0.01, x), near(`forearm${s}`, 0.01, x), 0.08, 0.08],
+      [`forearm${s}`, near(`forearm${s}`, 0, x), near(`hand${s}`, 0.02, x), 0.07, 0.07],
+      [`hand${s}`, near(`hand${s}`, 0.01, x), near(`hand${s}`, 0.01 - 0.1 * arm, x), 0.06, 0.08],
+      [`thigh${s}`, near(`thigh${s}`, -0.01), near(`shin${s}`, 0.01), 0.12, 0.12],
+      [`shin${s}`, near(`shin${s}`, 0), near(`foot${s}`, 0.02), 0.09, 0.09],
+      [`foot${s}`, near(`foot${s}`, -0.02, 0, -0.05), near(`foot${s}`, -0.02, 0, 0.17), 0.09, 0.07],
+    );
+  }
 
   const positions = [];
   const normals = [];
   const joints = [];
   const indices = [];
-  for (const [bone, from, to, width, depth] of BOXES) {
-    addBox(
-      from,
-      to,
-      width,
-      depth,
-      (p, n) => {
-        positions.push(...p);
-        normals.push(...n);
-        joints.push(names.indexOf(bone), 0, 0, 0);
-      },
-      indices,
-      positions.length / 3,
-    );
+  for (const [key, from, to, width, depth] of boxes) {
+    const emit = (p, n) => {
+      positions.push(...p);
+      normals.push(...n);
+      joints.push(KEYS.indexOf(key), 0, 0, 0);
+    };
+    addBox(from, to, width * bulk, depth * bulk, emit, indices, positions.length / 3);
   }
   const count = positions.length / 3;
   const weights = new Float32Array(count * 4);
   for (let v = 0; v < count; v++) weights[v * 4] = 1;
-
-  const primitive = {
+  return {
     mode: 4,
     positions: new Float32Array(positions),
     normals: new Float32Array(normals),
@@ -84,49 +163,4 @@ export function createBiped() {
     joints: new Uint16Array(joints),
     weights,
   };
-  return { skeleton, meshes: [{ name: 'Biped', skin: 0, primitives: [primitive] }] };
 }
-
-/** Emits the 24 vertices (4 per face, flat normals) and 12 triangles of a box from `a` to `b`. */
-function addBox(a, b, width, depth, emit, indices, base) {
-  const axis = sub(b, a);
-  const length = Math.hypot(...axis);
-  const d = axis.map((c) => c / length);
-  // `width` runs along X (no box lies along X), `depth` across both.
-  const v = normalize(cross(d, [1, 0, 0]));
-  const u = cross(v, d);
-  const corner = (s, i, j) =>
-    a.map((c, k) => c + axis[k] * s + (u[k] * (i * width)) / 2 + (v[k] * (j * depth)) / 2);
-  // Each face: its normal, then four corners as [along the axis 0..1, across u, across v].
-  const quads = [
-    [u, [0, 1, -1], [1, 1, -1], [1, 1, 1], [0, 1, 1]],
-    [neg(u), [0, -1, 1], [1, -1, 1], [1, -1, -1], [0, -1, -1]],
-    [v, [0, 1, 1], [1, 1, 1], [1, -1, 1], [0, -1, 1]],
-    [neg(v), [0, -1, -1], [1, -1, -1], [1, 1, -1], [0, 1, -1]],
-    [d, [1, -1, -1], [1, -1, 1], [1, 1, 1], [1, 1, -1]],
-    [neg(d), [0, -1, -1], [0, 1, -1], [0, 1, 1], [0, -1, 1]],
-  ];
-  let next = base;
-  for (const [normal, ...corners] of quads) {
-    const p = corners.map(([s, i, j]) => corner(s, i, j));
-    // Flip the winding if it does not face along the normal.
-    const facing = dot(cross(sub(p[1], p[0]), sub(p[2], p[0])), normal) > 0;
-    const order = facing ? [0, 1, 2, 3] : [3, 2, 1, 0];
-    for (const k of order) emit(p[k], normal);
-    indices.push(next, next + 1, next + 2, next, next + 2, next + 3);
-    next += 4;
-  }
-}
-
-const sub = (a, b) => a.map((c, i) => c - b[i]);
-const neg = (a) => a.map((c) => -c);
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a, b) => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-const normalize = (a) => {
-  const l = Math.hypot(...a);
-  return a.map((c) => c / l);
-};

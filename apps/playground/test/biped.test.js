@@ -60,6 +60,68 @@ describe('createBiped', () => {
   });
 });
 
+describe('createBiped options', () => {
+  const options = {
+    naming: 'mixamo',
+    alongBones: true,
+    proportions: { leg: 1.3, torso: 0.8, arm: 1.2, shoulders: 1.2, bulk: 1.1 },
+  };
+  const joints = (skeleton) => {
+    const world = new Float32Array(16 * skeleton.boneCount);
+    computeWorld(skeleton, createPose(skeleton), world);
+    return Array.from({ length: 16 }, (_, i) =>
+      Array.from(world.subarray(i * 16 + 12, i * 16 + 15)),
+    );
+  };
+
+  it('uses Mixamo names', () => {
+    const { skeleton } = createBiped(options);
+    expect(skeleton.names.slice(0, 5)).toEqual([
+      'mixamorig:Hips',
+      'mixamorig:Spine',
+      'mixamorig:Spine1',
+      'mixamorig:Head',
+      'mixamorig:LeftArm',
+    ]);
+  });
+
+  it('scales the proportions and keeps the feet on the ground', () => {
+    const [plain, long] = [createBiped(), createBiped(options)].map((b) => joints(b.skeleton));
+    const length = (j, a, b) => Math.hypot(...j[a].map((c, k) => c - j[b][k]));
+    expect(length(long, 11, 10) / length(plain, 11, 10)).toBeCloseTo(1.3, 6); // thigh
+    expect(length(long, 5, 4) / length(plain, 5, 4)).toBeCloseTo(1.2, 6); // upper arm
+    expect(long[12][1]).toBeCloseTo(0.06, 6);
+  });
+
+  it('points each bone along +Y without moving the joints', () => {
+    const { skeleton } = createBiped(options);
+    const aligned = joints(skeleton);
+    const unaligned = joints(createBiped({ ...options, alongBones: false }).skeleton);
+    aligned.flat().forEach((c, i) => expect(c).toBeCloseTo(unaligned.flat()[i], 6));
+    const world = new Float32Array(16 * 16);
+    computeWorld(skeleton, createPose(skeleton), world);
+    // The thigh's local +Y (second matrix column) points down at the knee.
+    const thigh = skeleton.indexOf('mixamorig:LeftUpLeg') * 16;
+    expect(Array.from(world.subarray(thigh + 4, thigh + 7))).toEqual([
+      expect.closeTo(0, 6),
+      expect.closeTo(-1, 6),
+      expect.closeTo(0, 6),
+    ]);
+  });
+
+  it('skins to its rest shape in the bind pose', () => {
+    const { skeleton, meshes } = createBiped(options);
+    const [primitive] = meshes[0].primitives;
+    const world = new Float32Array(16 * 16);
+    const skin = new Float32Array(16 * 16);
+    computeWorld(skeleton, createPose(skeleton), world);
+    computeSkinMatrices(skeleton, world, skin);
+    const out = new Float32Array(primitive.positions.length);
+    skinVertices(primitive.positions, primitive.joints, primitive.weights, skin, out);
+    for (let i = 0; i < out.length; i++) expect(out[i]).toBeCloseTo(primitive.positions[i], 5);
+  });
+});
+
 describe('createBipedClips', () => {
   const { skeleton } = createBiped();
   const clips = createBipedClips();
