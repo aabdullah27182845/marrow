@@ -7,10 +7,13 @@ describe('@marrow/anim', () => {
     expect(Object.keys(mod).sort()).toEqual([
       'addPoses',
       'applyMask',
+      'autoBoneMap',
       'blendPoses',
+      'canonicalBone',
       'createBlendTree1D',
       'createClip',
       'createMask',
+      'createRetargeter',
       'createStateMachine',
       'sampleClip',
       'subtractPoses',
