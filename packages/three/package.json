@@ -14,7 +14,13 @@
     "url": "git+https://github.com/aabdullah27182845/marrow.git",
     "directory": "packages/three"
   },
+  "dependencies": {
+    "@marrow/core": "0.0.0"
+  },
   "peerDependencies": {
     "three": ">=0.150.0"
+  },
+  "devDependencies": {
+    "three": "^0.187.0"
   }
 }
