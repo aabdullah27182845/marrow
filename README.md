@@ -26,7 +26,7 @@ Marrow is not a renderer and not an authoring tool. It takes a skeleton and some
 | `@marrow/ik`    | Two-bone, CCD, FABRIK and look-at solvers, plus joint constraints         |
 | `@marrow/anim`  | Clips, sampling, blending, blend trees, state machines, retargeting       |
 | `@marrow/gltf`  | A small `.gltf` / `.glb` parser for skins and animations                  |
-| `@marrow/three` | Connects Marrow skeletons to `THREE.SkinnedMesh`                          |
+| `@marrow/three` | Connects Marrow skeletons and poses to `THREE.Skeleton` and `SkinnedMesh` |
 | `@marrow/react` | Hooks and providers that keep per-frame data out of React state           |
 
 There is also `apps/playground`, a Vite and React app for trying every feature in the browser.
@@ -76,7 +76,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 - [x] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests, and an IK mode in the playground.
 - [x] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees, state machines with cross-fades, and blending demos in the playground.
 - [x] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping, and a retargeting demo in the playground. Limitations are in [docs/retargeting.md](./docs/retargeting.md).
-- [ ] **M6: Adapters.** Three.js bridge (checked against `THREE.Skeleton` with golden tests) and React hooks.
+- [x] **M6: Adapters.** Three.js bridge (checked against `THREE.Skeleton` with golden tests) and React hooks, with the playground skinning on the GPU through them.
 - [ ] **M7: Release prep.** Docs, benchmark tables, seeded good-first issues, and `v0.1.0`.
 
 ## Design principles

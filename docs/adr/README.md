@@ -15,3 +15,4 @@ Each file records one decision: the context, what was decided, and the consequen
 | [0009](./0009-ik-solvers.md)                  | IK solver design                                          |
 | [0010](./0010-blending-and-state-machines.md) | Blending, blend trees and state machines                  |
 | [0011](./0011-retargeting.md)                 | Retargeting                                               |
+| [0012](./0012-adapters.md)                    | Three.js and React adapters                               |
