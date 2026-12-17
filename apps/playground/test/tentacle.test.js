@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeSkinMatrices, computeWorld, createPose } from '@marrow/core';
 import { createTentacle } from '../src/tentacle.js';
-import { skinVertices } from '../src/skinning.js';
+import { skinVertices } from './skinning.js';
 
 describe('createTentacle', () => {
   const asset = createTentacle({ joints: 5, segment: 0.5, sides: 8, ringsPerSegment: 2 });

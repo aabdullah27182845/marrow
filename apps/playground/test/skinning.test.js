@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { skinVertices } from '../src/skinning.js';
+import { skinVertices } from './skinning.js';
 
 const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 const translateX2 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 2, 0, 0, 1];

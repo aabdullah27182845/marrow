@@ -1,13 +1,14 @@
 import * as THREE from 'three';
-import { computeSkinMatrices, computeWorld, createPose, resetToBind } from '@marrow/core';
+import { computeWorld, createPose, resetToBind } from '@marrow/core';
 import { sampleClip } from '@marrow/anim';
-import { skinVertices } from './skinning.js';
+import { createThreeSkeleton, syncToThree } from '@marrow/three';
 
 const BONE_COLOR = 0xffb347;
 
 /**
- * Three.js objects for one loaded asset: skinned meshes (CPU skinning) and a bone overlay.
- * Everything per frame goes through preallocated buffers. `update` poses the rig from a clip;
+ * Three.js objects for one loaded asset: skinned meshes and a bone overlay. Meshes skin on the
+ * GPU through a `THREE.Skeleton` built by `@marrow/three`; the overlay draws Marrow's own world
+ * matrices. Everything per frame goes through preallocated buffers. `update` poses the rig from a clip;
  * callers that pose `pose` themselves call `draw` instead.
  * @param {ReturnType<typeof import('@marrow/gltf').loadGLTF>} asset
  * @param {{ color?: number }} [options] Mesh colour.
@@ -17,7 +18,8 @@ export function createRigView(asset, { color = 0x9fb8d6 } = {}) {
   const skeleton = asset.skeletons[0];
   const pose = skeleton ? createPose(skeleton) : null;
   const world = skeleton ? new Float32Array(16 * skeleton.boneCount) : null;
-  const skin = skeleton ? new Float32Array(16 * skeleton.boneCount) : null;
+  const threeSkeleton = skeleton ? createThreeSkeleton(skeleton) : null;
+  if (threeSkeleton) for (const bone of threeSkeleton.bones) if (!bone.parent) group.add(bone);
 
   const material = new THREE.MeshStandardMaterial({
     color,
@@ -25,22 +27,26 @@ export function createRigView(asset, { color = 0x9fb8d6 } = {}) {
     metalness: 0.05,
     side: THREE.DoubleSide,
   });
-  const skinned = [];
   for (const mesh of asset.meshes) {
     for (const primitive of mesh.primitives) {
       if (primitive.mode !== 4) continue;
       const geometry = new THREE.BufferGeometry();
-      const positions = new THREE.BufferAttribute(primitive.positions.slice(), 3);
-      geometry.setAttribute('position', positions);
+      geometry.setAttribute('position', new THREE.BufferAttribute(primitive.positions, 3));
       if (primitive.normals) {
-        geometry.setAttribute('normal', new THREE.BufferAttribute(primitive.normals.slice(), 3));
+        geometry.setAttribute('normal', new THREE.BufferAttribute(primitive.normals, 3));
       }
       if (primitive.indices) geometry.setIndex(new THREE.BufferAttribute(primitive.indices, 1));
       if (!primitive.normals) geometry.computeVertexNormals();
-      group.add(new THREE.Mesh(geometry, material));
-      if (skeleton && mesh.skin === 0 && primitive.joints) {
-        positions.setUsage(THREE.DynamicDrawUsage);
-        skinned.push({ primitive, geometry });
+      if (threeSkeleton && mesh.skin === 0 && primitive.joints) {
+        geometry.setAttribute('skinIndex', new THREE.BufferAttribute(primitive.joints, 4));
+        geometry.setAttribute('skinWeight', new THREE.BufferAttribute(primitive.weights, 4));
+        const skinned = new THREE.SkinnedMesh(geometry, material);
+        // Animated limbs leave the bind-pose bounding sphere, so culling would hide them.
+        skinned.frustumCulled = false;
+        skinned.bind(threeSkeleton, new THREE.Matrix4());
+        group.add(skinned);
+      } else {
+        group.add(new THREE.Mesh(geometry, material));
       }
     }
   }
@@ -73,7 +79,11 @@ export function createRigView(asset, { color = 0x9fb8d6 } = {}) {
   }
 
   update(-1, 0, true);
-  const bounds = new THREE.Box3().setFromObject(group);
+  const bounds = new THREE.Box3();
+  for (const child of group.children) {
+    if (child.geometry)
+      bounds.union(new THREE.Box3().setFromBufferAttribute(child.geometry.attributes.position));
+  }
 
   /**
    * Poses the rig at `time` of clip `clipIndex` (or the bind pose if there is no clip).
@@ -89,23 +99,11 @@ export function createRigView(asset, { color = 0x9fb8d6 } = {}) {
     draw();
   }
 
-  /** Skins the meshes and moves the bone overlay to match `pose`. */
+  /** Poses the Three bones and moves the bone overlay to match `pose`. */
   function draw() {
     if (!skeleton) return;
+    syncToThree(skeleton, pose, threeSkeleton);
     computeWorld(skeleton, pose, world);
-    computeSkinMatrices(skeleton, world, skin);
-
-    for (const { primitive, geometry } of skinned) {
-      const position = geometry.attributes.position;
-      skinVertices(primitive.positions, primitive.joints, primitive.weights, skin, position.array);
-      position.needsUpdate = true;
-      if (primitive.normals) {
-        const normal = geometry.attributes.normal;
-        skinVertices(primitive.normals, primitive.joints, primitive.weights, skin, normal.array, 0);
-        normal.needsUpdate = true;
-      }
-      geometry.computeBoundingSphere();
-    }
 
     const jointPositions = bones.children[0].geometry.attributes.position;
     let s = 0;
@@ -129,7 +127,7 @@ export function createRigView(asset, { color = 0x9fb8d6 } = {}) {
   /** @param {boolean} meshVisible @param {boolean} bonesVisible */
   function setVisibility(meshVisible, bonesVisible) {
     for (const child of group.children) {
-      if (child !== bones) child.visible = meshVisible;
+      if (child.isMesh) child.visible = meshVisible;
     }
     if (bones) bones.visible = bonesVisible;
   }
@@ -139,6 +137,7 @@ export function createRigView(asset, { color = 0x9fb8d6 } = {}) {
       object.geometry?.dispose();
       object.material?.dispose();
     });
+    threeSkeleton?.dispose();
   }
 
   return { group, bounds, pose, update, draw, setVisibility, dispose };

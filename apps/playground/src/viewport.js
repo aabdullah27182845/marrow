@@ -6,9 +6,9 @@ import { createRetargetScene } from './retarget-scene.js';
 import { createRigView } from './rig-view.js';
 
 /**
- * Owns the Three.js renderer and the animation loop. React writes into `settings`; the loop
- * reads it every frame and reports through the callbacks, so per-frame values never go through
- * React state.
+ * Owns the Three.js renderer and scenes. The caller runs the frame loop by calling `frame(dt)`
+ * (the app does it from `useAnimationClock`). React writes into `settings`; each frame reads it
+ * and reports through the callbacks, so per-frame values never go through React state.
  *
  * Clip mode plays the loaded asset. The other modes are demo scenes with their own settings
  * under `settings[mode]`.
@@ -73,8 +73,6 @@ export function createViewport(canvas, { onFrame, onStatus }) {
   let rig = null;
   let asset = null;
   let time = 0;
-  let last = performance.now();
-  let frame = 0;
   let mode = '';
   const scenes = {
     ik: createIKScene(scene, camera, canvas, controls),
@@ -93,10 +91,8 @@ export function createViewport(canvas, { onFrame, onStatus }) {
     }
   }
 
-  function tick(now) {
-    frame = requestAnimationFrame(tick);
-    const dt = Math.min((now - last) / 1000, 0.1);
-    last = now;
+  /** Advances and renders one frame. @param {number} dt Seconds since the last frame. */
+  function frame(dt) {
     if (settings.mode !== mode) switchMode(settings.mode);
 
     const demo = scenes[mode];
@@ -122,7 +118,6 @@ export function createViewport(canvas, { onFrame, onStatus }) {
     controls.update();
     renderer.render(scene, camera);
   }
-  frame = requestAnimationFrame(tick);
 
   /** @param {string} next */
   function switchMode(next) {
@@ -164,12 +159,11 @@ export function createViewport(canvas, { onFrame, onStatus }) {
   }
 
   function dispose() {
-    cancelAnimationFrame(frame);
     rig?.dispose();
     for (const demo of Object.values(scenes)) demo.dispose();
     controls.dispose();
     renderer.dispose();
   }
 
-  return { settings, demoClips, boneMap, setAsset, seek, dispose };
+  return { settings, demoClips, boneMap, frame, setAsset, seek, dispose };
 }

@@ -14,6 +14,8 @@
     "@marrow/core": "0.0.0",
     "@marrow/gltf": "0.0.0",
     "@marrow/ik": "0.0.0",
+    "@marrow/react": "0.0.0",
+    "@marrow/three": "0.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0"

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useAnimationClock } from '@marrow/react';
 import { BlendPanel } from './BlendPanel.jsx';
 import { ClipPanel } from './ClipPanel.jsx';
 import { IKPanel } from './IKPanel.jsx';
@@ -41,6 +42,7 @@ export default function App() {
   const [demos, setDemos] = useState(null);
   const [showMesh, setShowMesh] = useState(true);
   const [showBones, setShowBones] = useState(true);
+  const clock = useAnimationClock();
 
   useEffect(() => {
     const viewport = createViewport(canvasRef.current, {
@@ -63,13 +65,17 @@ export default function App() {
       },
     });
     viewportRef.current = viewport;
+    const stop = clock.subscribe(({ delta }) => viewport.frame(delta));
     setDemos({
       ik: { ...viewport.settings.ik },
       blend: { ...viewport.settings.blend },
       retarget: { ...viewport.settings.retarget },
     });
-    return () => viewport.dispose();
-  }, []);
+    return () => {
+      stop();
+      viewport.dispose();
+    };
+  }, [clock]);
 
   useEffect(() => {
     Object.assign(viewportRef.current.settings, { mode, showMesh, showBones });

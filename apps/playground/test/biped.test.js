@@ -3,7 +3,7 @@ import { computeSkinMatrices, computeWorld, createPose, resetToBind } from '@mar
 import { sampleClip } from '@marrow/anim';
 import { createBiped } from '../src/biped.js';
 import { createBipedClips } from '../src/biped-clips.js';
-import { skinVertices } from '../src/skinning.js';
+import { skinVertices } from './skinning.js';
 
 describe('createBiped', () => {
   const { skeleton, meshes } = createBiped();

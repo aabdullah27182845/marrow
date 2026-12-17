@@ -1,4 +1,6 @@
 /**
+ * A reference skinner for the mesh tests; the playground itself skins on the GPU.
+ *
  * Linear blend skinning on the CPU. For each vertex, blends up to four skinning matrices
  * (column-major, from `computeSkinMatrices`) by their weights and transforms the bind-pose
  * position. Allocation-free.

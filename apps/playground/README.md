@@ -2,12 +2,12 @@
 
 A Vite and React app for trying Marrow in the browser, with four modes.
 
-- **Clips** loads the generated tentacle asset with `@marrow/gltf`, samples the selected clip with `@marrow/anim`, runs forward kinematics and skinning matrices with `@marrow/core`, and draws the result with Three.js.
+- **Clips** loads the generated tentacle asset with `@marrow/gltf`, samples the selected clip with `@marrow/anim`, runs forward kinematics with `@marrow/core`, and draws the result with Three.js.
 - **IK** builds a nine-joint tentacle in code (`src/tentacle.js`) and solves it toward a target you drag with a gizmo, using `@marrow/ik`. Open it directly at `/#ik`.
 - **Blending** plays procedural idle, walk, run and wave clips (`src/biped-clips.js`) on a blocky biped built in code (`src/biped.js`), mixed with `@marrow/anim`'s blending functions. Open it directly at `/#blend`.
 - **Retarget** plays those clips on the biped and retargets them, with `@marrow/anim`'s `autoBoneMap` and `createRetargeter`, onto a second biped with longer legs, a shorter torso, Mixamo bone names and bones that point along their local +Y. Open it directly at `/#retarget`.
 
-Skinning runs on the CPU in `src/skinning.js`.
+Meshes are `THREE.SkinnedMesh`es skinned on the GPU. `src/rig-view.js` builds a matching `THREE.Skeleton` with `@marrow/three`'s `createThreeSkeleton` and writes each frame's pose into it with `syncToThree`. The frame loop is `@marrow/react`'s `useAnimationClock`: `App.jsx` subscribes the viewport's `frame(dt)` to it, so frames never re-render React.
 
 ```sh
 npm run dev -w @marrow/playground      # start the dev server
@@ -27,4 +27,4 @@ Blending mode has three demos:
 
 In retarget mode the panel picks the clip and speed and lists the bones `autoBoneMap` matched. A toggle copies local rotations and the hips translation straight across instead of retargeting, which folds the second character up and sinks it into the floor.
 
-Per-frame work stays out of React state. The animation loop in `src/viewport.js` reads a settings object that React writes to, and updates the time, reached and state readouts through refs. The IK demo (`src/ik-demo.js`) builds its solver options once and updates them in place, so solving every frame allocates nothing.
+Per-frame work stays out of React state. Each frame, `src/viewport.js` reads a settings object that React writes to, and updates the time, reached and state readouts through refs. The IK demo (`src/ik-demo.js`) builds its solver options once and updates them in place, so solving every frame allocates nothing.
