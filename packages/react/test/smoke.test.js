@@ -4,7 +4,14 @@ import pkg from '../package.json';
 describe('@marrow/react', () => {
   it('resolves through its package exports', async () => {
     const mod = await import('@marrow/react');
-    expect(typeof mod).toBe('object');
+    expect(Object.keys(mod).sort()).toEqual([
+      'RigProvider',
+      'createAnimationClock',
+      'useAnimationClock',
+      'useIK',
+      'useRig',
+      'useSkeleton',
+    ]);
   });
 
   it('declares react only as a peer dependency', () => {
