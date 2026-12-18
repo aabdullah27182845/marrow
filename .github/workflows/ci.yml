@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22]
+        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,3 +20,4 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run coverage
+      - run: npm run build -w @marrow/playground

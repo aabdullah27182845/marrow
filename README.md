@@ -6,7 +6,7 @@ Marrow is an open source JavaScript library for skeletal rigging and animation. 
 
 Marrow is not a renderer and not an authoring tool. It takes a skeleton and some animation data, and gives you back poses and skinning matrices. You draw them with whatever you like.
 
-> **Status: work in progress.** Nothing has been published to npm yet. The API below is the planned design, and it may change before `v0.1.0`. See the [roadmap](#roadmap).
+> **Status: v0.1.0, ready to publish.** All packages are versioned `0.1.0` with changelogs, but nothing is on npm yet. Until it is, use Marrow from a clone (see [Contributing](#contributing)). The API may still change before `1.0`.
 
 ---
 
@@ -31,53 +31,88 @@ Marrow is not a renderer and not an authoring tool. It takes a skeleton and some
 
 There is also `apps/playground`, a Vite and React app for trying every feature in the browser.
 
-## A taste of the API
+## Quick start
 
-Everything in this example works today.
+```sh
+npm install @marrow/core @marrow/anim @marrow/gltf
+```
 
 ```js
-import { createSkeleton, createPose, computeWorld, computeSkinMatrices } from '@marrow/core';
-import { loadGLTF } from '@marrow/gltf';
+import { computeWorld, createPose, resetToBind } from '@marrow/core';
 import { sampleClip } from '@marrow/anim';
-import { solveTwoBone } from '@marrow/ik';
+import { loadGLTF } from '@marrow/gltf';
 
 const { skeletons, clips } = loadGLTF(await (await fetch('hero.glb')).arrayBuffer());
-const skeleton = skeletons[0];
-const pose = createPose(skeleton);
-
-// Allocate once, reuse every frame.
-const world = new Float32Array(16 * skeleton.boneCount);
-const skin = new Float32Array(16 * skeleton.boneCount);
-
-const arm = {
-  root: skeleton.indexOf('UpperArm.L'),
-  mid: skeleton.indexOf('LowerArm.L'),
-  tip: skeleton.indexOf('Hand.L'),
-  target: [0.4, 1.2, 0.3],
-  pole: [0, 1, -1],
-};
+const pose = createPose(skeletons[0]);
+const world = new Float32Array(16 * skeletons[0].boneCount); // allocate once, reuse every frame
 
 function frame(time) {
-  sampleClip(clips[0], skeleton, time, pose);
-  solveTwoBone(skeleton, pose, arm);
-  computeWorld(skeleton, pose, world);
-  computeSkinMatrices(skeleton, world, skin);
-  // Upload `skin` to your renderer.
+  sampleClip(clips[0], skeletons[0], time, resetToBind(skeletons[0], pose));
+  computeWorld(skeletons[0], pose, world); // or computeSkinMatrices for GPU skinning
 }
 ```
+
+That's a skinned character's world matrices every frame, with no per-frame allocation. [docs/packages/core.md](./docs/packages/core.md) shows how to read joint positions from `world` and turn it into skinning matrices.
+
+## With Three.js and IK
+
+Load with Three's own `GLTFLoader`, then let Marrow animate the mesh: here a walk with the head turned toward the camera.
+
+```js
+import { resetToBind } from '@marrow/core';
+import { sampleClip } from '@marrow/anim';
+import { solveLookAt } from '@marrow/ik';
+import { createThreeSkeletonBridge } from '@marrow/three';
+
+const mesh = gltf.scene.getObjectByProperty('isSkinnedMesh', true);
+const { skeleton, pose, applyPose } = createThreeSkeletonBridge(mesh);
+const look = { bone: skeleton.indexOf('Head'), target: new Float64Array(3), maxAngle: 1.2 };
+
+function frame(time) {
+  resetToBind(skeleton, pose);
+  sampleClip(walk, skeleton, time, pose);
+  look.target.set(camera.position.toArray());
+  solveLookAt(skeleton, pose, look);
+  applyPose(); // Three skins on the GPU when it renders
+}
+```
+
+The [playground](./apps/playground) shows every feature working together: clips, IK, blending and state machines, and retargeting between differently proportioned characters.
+
+## Documentation
+
+- **[Docs home](./docs/README.md)**, with one page per package: [core](./docs/packages/core.md), [ik](./docs/packages/ik.md), [anim](./docs/packages/anim.md), [gltf](./docs/packages/gltf.md), [three](./docs/packages/three.md) and [react](./docs/packages/react.md).
+- **[Architecture](./docs/architecture.md)**: the packages, data model, frame pipeline and performance rules.
+- **[Retargeting](./docs/retargeting.md)** and its known limitations.
+- **[Architecture decision records](./docs/adr/README.md)** for why things are the way they are.
+
+## Benchmarks
+
+Mean time per call on an Intel i7-1165G7 laptop with Node 24. Full tables and method are in [docs/benchmarks.md](./docs/benchmarks.md).
+
+| Operation                              | Size         |   Time |
+| -------------------------------------- | ------------ | -----: |
+| `computeWorld` + `computeSkinMatrices` | 100 bones    |  19 µs |
+| `computeWorld` + `computeSkinMatrices` | 10,000 bones | 1.7 ms |
+| `solveTwoBone`                         | one limb     |   3 µs |
+| `solveFABRIK`, 10 iterations           | 20 bones     |  47 µs |
+| State machine `update`, mid cross-fade | 60 bones     |  24 µs |
+| `retarget.apply`                       | 60 bones     |  10 µs |
+
+None of these allocate memory per call.
 
 ## Roadmap
 
 Marrow is being built in milestones. Each one must pass lint and tests before the next one starts.
 
-- [x] **M0: Scaffold.** Monorepo, npm workspaces, ESLint, Prettier, Vitest, CI on Node 20 and 22, Changesets.
+- [x] **M0: Scaffold.** Monorepo, npm workspaces, ESLint, Prettier, Vitest, CI, Changesets.
 - [x] **M1: Maths and FK.** `vec3`, `quat`, `mat4`, `createSkeleton`, poses, `computeWorld`, `computeSkinMatrices`, and benchmarks for 100 and 10,000 bones.
 - [x] **M2: Clips and glTF.** Clip sampling with step, linear and cubic-spline interpolation, the glTF loader, and the first playground.
 - [x] **M3: IK.** Two-bone, CCD, FABRIK and look-at solvers with hinge, ball and twist constraints, tested with seeded property tests, and an IK mode in the playground.
 - [x] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees, state machines with cross-fades, and blending demos in the playground.
 - [x] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping, and a retargeting demo in the playground. Limitations are in [docs/retargeting.md](./docs/retargeting.md).
 - [x] **M6: Adapters.** Three.js bridge (checked against `THREE.Skeleton` with golden tests) and React hooks, with the playground skinning on the GPU through them.
-- [ ] **M7: Release prep.** Docs, benchmark tables, seeded good-first issues, and `v0.1.0`.
+- [x] **M7: Release prep.** Docs for every package, an architecture overview, benchmark tables, [seed issues](./docs/seed-issues.md), and every package versioned `0.1.0` with Changesets (not yet published).
 
 ## Design principles
 
@@ -89,7 +124,9 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 
 ## Contributing
 
-Marrow is at an early stage, and this is a good time to help shape it. [CONTRIBUTING.md](./CONTRIBUTING.md) covers setup, scripts and conventions, and design decisions live in [`docs/adr/`](./docs/adr/). Issues and discussions about the API are very welcome.
+Marrow is at an early stage, and this is a good time to help shape it. [CONTRIBUTING.md](./CONTRIBUTING.md) covers setup, scripts, conventions and releases, and [docs/seed-issues.md](./docs/seed-issues.md) lists starter tasks with acceptance criteria. Issues and discussions about the API are very welcome.
+
+To run everything from a fresh clone:
 
 ```sh
 git clone git@github.com:aabdullah27182845/marrow.git

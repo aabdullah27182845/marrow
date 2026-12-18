@@ -95,6 +95,25 @@ Naming and structure:
 ## Pull requests
 
 - Use one branch per milestone or feature, with small commits and clear messages.
-- No commit may leave `npm run lint` or `npm test` failing. CI runs both on Node 20 and 22.
+- No commit may leave `npm run lint` or `npm test` failing. CI runs lint, the tests with coverage and the playground build on Node 20, 22 and 24.
 - Every pull request description lists what changed, how it was tested, and any ADRs added.
 - If the change affects a published package, add a changeset with `npm run changeset`.
+
+## Good first tasks
+
+[docs/seed-issues.md](./docs/seed-issues.md) lists scoped tasks with acceptance criteria, labelled `good first issue` or `help wanted`. Comment on the matching GitHub issue before starting a `help wanted` task, so the design can be agreed first.
+
+## Documentation
+
+Each package has a short `README.md` (shown on npm) and a full page in [`docs/packages/`](./docs/packages/). When you change a public API, update both, plus the JSDoc. [docs/architecture.md](./docs/architecture.md) explains how the packages fit together.
+
+## Releases
+
+Marrow uses [Changesets](https://github.com/changesets/changesets). Versions are only changed by the release process, never by hand.
+
+1. Every pull request that changes a published package adds a changeset: `npm run changeset`, pick the packages, choose patch, minor or major, and write one or two sentences for the changelog. Commit the generated file in `.changeset/`.
+2. To prepare a release, a maintainer runs `npx changeset version` on `main`. It bumps the versions, updates internal dependency ranges (including the private playground's), writes each package's `CHANGELOG.md`, and deletes the used changesets. Then run `npm install` to refresh the lockfile, check `npm run lint && npm test`, and commit.
+3. Before publishing, check what each package would ship with `npm pack --dry-run -w @marrow/core` (and so on): `src/`, `README.md`, `CHANGELOG.md`, `LICENSE` and `package.json`, nothing else.
+4. Publishing is `npx changeset publish`, run by a maintainer with npm access. Nothing has been published yet; `0.1.0` is prepared and waiting.
+
+The playground is private and ignored by Changesets.
