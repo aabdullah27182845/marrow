@@ -52,3 +52,5 @@ function frame() {
 - Bones separated from their parent bone by a plain `Object3D` are rejected, since Marrow can't represent the extra transform.
 
 Golden tests compare Marrow's world and skinning matrices with `THREE.Skeleton`'s for random skeletons, within 1e-5. See [ADR 0012](../../docs/adr/0012-adapters.md).
+
+Full documentation: [docs/packages/three.md](https://github.com/aabdullah27182845/marrow/blob/main/docs/packages/three.md).

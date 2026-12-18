@@ -40,3 +40,5 @@ Conventions follow glTF: Y up, -Z forward, quaternions `[x, y, z, w]`, column-ma
 ## Performance
 
 `computeWorld` and `computeSkinMatrices` never allocate. `test/fk-alloc.test.js` checks this by running them hundreds of thousands of times under V8's `GCProfiler` and expecting zero garbage collections. Run `npm run bench` from the repository root to time them on 100 and 10,000 bones.
+
+Full documentation: [docs/packages/core.md](https://github.com/aabdullah27182845/marrow/blob/main/docs/packages/core.md).

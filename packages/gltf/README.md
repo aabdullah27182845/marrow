@@ -35,3 +35,5 @@ npm run fixtures -w @marrow/gltf
 ```
 
 A test fails if the committed files drift from what the script produces.
+
+Full documentation: [docs/packages/gltf.md](https://github.com/aabdullah27182845/marrow/blob/main/docs/packages/gltf.md).

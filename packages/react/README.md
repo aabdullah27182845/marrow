@@ -57,3 +57,5 @@ None of this re-renders per frame: the component renders once, and the frame wor
 - Stepping a clock and calling `solve` allocate nothing.
 
 A render-counter test checks that a component using `useAnimationClock` commits once while the clock runs for 60 frames. See [ADR 0012](../../docs/adr/0012-adapters.md).
+
+Full documentation: [docs/packages/react.md](https://github.com/aabdullah27182845/marrow/blob/main/docs/packages/react.md).

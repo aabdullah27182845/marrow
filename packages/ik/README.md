@@ -42,3 +42,5 @@ Solvers modify `pose` in place, allocate nothing, and return whether the target 
 - `weight` blends from the incoming pose. At 0 the pose is untouched.
 
 See [ADR 0009](../../docs/adr/0009-ik-solvers.md) for the details and the trade-offs.
+
+Full documentation: [docs/packages/ik.md](https://github.com/aabdullah27182845/marrow/blob/main/docs/packages/ik.md).

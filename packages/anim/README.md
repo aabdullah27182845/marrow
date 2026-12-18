@@ -93,3 +93,5 @@ retarget.apply(sourcePose, targetPose); // every frame, after posing the source
 - Transitions fire in order, first match wins. `from: '*'` matches any other state. `exitTime` is measured in cycles of the source state. An interrupted fade freezes its current blend and fades from that.
 
 See [ADR 0008](../../docs/adr/0008-clip-sampling.md) for clip sampling edge cases and [ADR 0010](../../docs/adr/0010-blending-and-state-machines.md) for blending and state machine semantics. [docs/retargeting.md](../../docs/retargeting.md) explains retargeting and its limitations.
+
+Full documentation: [docs/packages/anim.md](https://github.com/aabdullah27182845/marrow/blob/main/docs/packages/anim.md).
