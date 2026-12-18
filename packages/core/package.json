@@ -1,17 +1,33 @@
 {
   "name": "@marrow/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Maths, skeletons, poses, forward kinematics and skinning matrices.",
+  "keywords": [
+    "marrow",
+    "skeletal-animation",
+    "rigging",
+    "skeleton",
+    "forward-kinematics",
+    "skinning",
+    "quaternion",
+    "matrix"
+  ],
   "license": "MIT",
   "type": "module",
   "exports": "./src/index.js",
   "sideEffects": false,
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aabdullah27182845/marrow.git",
     "directory": "packages/core"
+  },
+  "homepage": "https://github.com/aabdullah27182845/marrow/tree/main/packages/core#readme",
+  "bugs": "https://github.com/aabdullah27182845/marrow/issues",
+  "engines": {
+    "node": ">=20.19.0"
   }
 }

@@ -1,13 +1,24 @@
 {
   "name": "@marrow/gltf",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Minimal zero-dependency glTF 2.0 loader for skins and animations.",
+  "keywords": [
+    "marrow",
+    "skeletal-animation",
+    "rigging",
+    "gltf",
+    "glb",
+    "loader",
+    "skinning",
+    "animation"
+  ],
   "license": "MIT",
   "type": "module",
   "exports": "./src/index.js",
   "sideEffects": false,
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "fixtures": "node scripts/write-fixtures.js"
@@ -17,8 +28,13 @@
     "url": "git+https://github.com/aabdullah27182845/marrow.git",
     "directory": "packages/gltf"
   },
+  "homepage": "https://github.com/aabdullah27182845/marrow/tree/main/packages/gltf#readme",
+  "bugs": "https://github.com/aabdullah27182845/marrow/issues",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
-    "@marrow/anim": "0.0.0",
-    "@marrow/core": "0.0.0"
+    "@marrow/anim": "0.1.0",
+    "@marrow/core": "0.1.0"
   }
 }

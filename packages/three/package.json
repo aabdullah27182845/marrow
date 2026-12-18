@@ -1,21 +1,36 @@
 {
   "name": "@marrow/three",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Three.js adapter for Marrow skeletons.",
+  "keywords": [
+    "marrow",
+    "skeletal-animation",
+    "rigging",
+    "three",
+    "threejs",
+    "skinned-mesh",
+    "adapter"
+  ],
   "license": "MIT",
   "type": "module",
   "exports": "./src/index.js",
   "sideEffects": false,
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aabdullah27182845/marrow.git",
     "directory": "packages/three"
   },
+  "homepage": "https://github.com/aabdullah27182845/marrow/tree/main/packages/three#readme",
+  "bugs": "https://github.com/aabdullah27182845/marrow/issues",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
-    "@marrow/core": "0.0.0"
+    "@marrow/core": "0.1.0"
   },
   "peerDependencies": {
     "three": ">=0.150.0"
