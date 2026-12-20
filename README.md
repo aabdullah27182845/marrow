@@ -6,7 +6,7 @@ Marrow is an open source JavaScript library for skeletal rigging and animation. 
 
 Marrow is not a renderer and not an authoring tool. It takes a skeleton and some animation data, and gives you back poses and skinning matrices. You draw them with whatever you like.
 
-> **Status: v0.1.0, ready to publish.** All packages are versioned `0.1.0` with changelogs, but nothing is on npm yet. Until it is, use Marrow from a clone (see [Contributing](#contributing)). The API may still change before `1.0`.
+> **Status: v0.1.0, published on npm** under the [`@marrowjs`](https://www.npmjs.com/org/marrowjs) scope. The API may still change before `1.0`.
 
 ---
 
@@ -112,7 +112,7 @@ Marrow is being built in milestones. Each one must pass lint and tests before th
 - [x] **M4: Blending.** Pose blending, additive layers, masks, 1D blend trees, state machines with cross-fades, and blending demos in the playground.
 - [x] **M5: Retargeting.** Moving clips between differently proportioned skeletons, plus automatic humanoid bone mapping, and a retargeting demo in the playground. Limitations are in [docs/retargeting.md](./docs/retargeting.md).
 - [x] **M6: Adapters.** Three.js bridge (checked against `THREE.Skeleton` with golden tests) and React hooks, with the playground skinning on the GPU through them.
-- [x] **M7: Release prep.** Docs for every package, an architecture overview, benchmark tables, [seed issues](./docs/seed-issues.md), and every package versioned `0.1.0` with Changesets (not yet published).
+- [x] **M7: Release prep.** Docs for every package, an architecture overview, benchmark tables, [seed issues](./docs/seed-issues.md), and every package versioned `0.1.0` with Changesets and published to npm.
 
 ## Design principles
 
