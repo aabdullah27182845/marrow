@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { quat } from '@marrow/core';
+import { quat } from '@marrowjs/core';
 import { expectClose } from './helpers.js';
 
 const S = Math.SQRT1_2;

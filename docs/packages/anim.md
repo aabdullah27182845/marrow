@@ -1,9 +1,9 @@
-# @marrow/anim
+# @marrowjs/anim
 
 Animation clips and sampling, pose blending, additive layers, masks, 1D blend trees, state machines with cross-fades, and retargeting between skeletons. No runtime dependencies.
 
 ```sh
-npm install @marrow/anim @marrow/core
+npm install @marrowjs/anim @marrowjs/core
 ```
 
 ## Clips and sampling
@@ -11,8 +11,8 @@ npm install @marrow/anim @marrow/core
 A clip is a set of keyframe tracks, each animating one channel (translation, rotation or scale) of one bone. Tracks name their bone, so a clip plays on any skeleton that has bones with those names.
 
 ```js
-import { createPose, resetToBind } from '@marrow/core';
-import { createClip, sampleClip } from '@marrow/anim';
+import { createPose, resetToBind } from '@marrowjs/core';
+import { createClip, sampleClip } from '@marrowjs/anim';
 
 const nod = createClip({
   name: 'nod',

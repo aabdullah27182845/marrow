@@ -8,7 +8,7 @@ import { Bone, Matrix4, Skeleton } from 'three';
  *
  * Add the root bones (those whose `parent` is null) to the scene or to the skinned mesh, then
  * call `mesh.bind(threeSkeleton)`.
- * @param {import('@marrow/core').Skeleton} skeleton
+ * @param {import('@marrowjs/core').Skeleton} skeleton
  * @returns {Skeleton}
  */
 export function createThreeSkeleton(skeleton) {

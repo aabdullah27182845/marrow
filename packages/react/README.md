@@ -1,12 +1,12 @@
-# @marrow/react
+# @marrowjs/react
 
 React hooks and a provider for Marrow that keep per-frame data out of React state. `react` 18 or later is a peer dependency. The package works with any renderer: it never touches the DOM or Three.js.
 
 ```jsx
 import { useEffect } from 'react';
-import { RigProvider, useAnimationClock, useIK, useRig } from '@marrow/react';
-import { resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
+import { RigProvider, useAnimationClock, useIK, useRig } from '@marrowjs/react';
+import { resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
 
 const ARM = { solver: 'twoBone', root: 'UpperArm.L', mid: 'LowerArm.L', tip: 'Hand.L' };
 
@@ -30,7 +30,7 @@ function Animator({ walk, onPose }) {
         sampleClip(walk, skeleton, time, pose);
         targetRef.current.set([0.4, 1.2, 0.3]);
         solve(); // the provider's pose
-        onPose(pose); // for example, syncToThree from @marrow/three
+        onPose(pose); // for example, syncToThree from @marrowjs/three
       }),
     [clock, skeleton, pose, walk, targetRef, solve, onPose],
   );

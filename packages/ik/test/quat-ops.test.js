@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { quat } from '@marrow/core';
+import { quat } from '@marrowjs/core';
 import {
   ANGLE,
   axisAngleAt,

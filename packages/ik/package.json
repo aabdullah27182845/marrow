@@ -1,5 +1,5 @@
 {
-  "name": "@marrow/ik",
+  "name": "@marrowjs/ik",
   "version": "0.1.0",
   "description": "Inverse kinematics solvers and joint constraints.",
   "keywords": [
@@ -31,6 +31,6 @@
     "node": ">=20.19.0"
   },
   "dependencies": {
-    "@marrow/core": "0.1.0"
+    "@marrowjs/core": "0.1.0"
   }
 }

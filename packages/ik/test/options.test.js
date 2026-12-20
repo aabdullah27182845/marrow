@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { quat } from '@marrow/core';
-import { createIKScratch, solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrow/ik';
+import { quat } from '@marrowjs/core';
+import { createIKScratch, solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrowjs/ik';
 import { copyPose, randomChainSkeleton, randomPose, seededRandom } from './helpers.js';
 
 function setup(seed = 1) {

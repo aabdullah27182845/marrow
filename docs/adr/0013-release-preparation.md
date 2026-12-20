@@ -9,7 +9,7 @@ M7 in the [brief](../brief.md) asks for a README quick start, one docs page per 
 
 ## Decision
 
-**Versions come from Changesets, not hand edits.** One changeset marks all six packages as a minor change from `0.0.0`, and `changeset version` produced `0.1.0`, the changelogs and the updated internal dependency versions. This exercises the same path every later release takes. Internal dependencies stay pinned to exact versions, as Changesets writes them, so packages released together always resolve to each other. The private playground is ignored by Changesets but still has its `@marrow/*` versions updated, which npm workspaces need to keep linking the local packages.
+**Versions come from Changesets, not hand edits.** One changeset marks all six packages as a minor change from `0.0.0`, and `changeset version` produced `0.1.0`, the changelogs and the updated internal dependency versions. This exercises the same path every later release takes. Internal dependencies stay pinned to exact versions, as Changesets writes them, so packages released together always resolve to each other. The private playground is ignored by Changesets but still has its `@marrowjs/*` versions updated, which npm workspaces need to keep linking the local packages.
 
 **Each package ships `src`, `README.md`, `CHANGELOG.md`, `LICENSE` and `package.json`.** npm only includes a license file from the package's own folder, so the root `LICENSE` is copied into each package. Manifests gained `keywords`, `homepage`, `bugs` and `engines`. Before committing, the packed tarballs were installed into an empty project and imported from Node to check that they work outside the workspace.
 

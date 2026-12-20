@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeSkinMatrices, computeWorld, createPose } from '@marrow/core';
+import { computeSkinMatrices, computeWorld, createPose } from '@marrowjs/core';
 import { createTentacle } from '../src/tentacle.js';
 import { skinVertices } from './skinning.js';
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { createPose } from '@marrow/core';
-import { createThreeSkeleton, createThreeSkeletonBridge, syncToThree } from '@marrow/three';
+import { createPose } from '@marrowjs/core';
+import { createThreeSkeleton, createThreeSkeletonBridge, syncToThree } from '@marrowjs/three';
 import { randomPose, randomSkeleton, seededRandom } from './helpers.js';
 
 /** root → a → b, listed child-first, with a stray Group above the root. */

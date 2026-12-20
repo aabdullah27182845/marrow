@@ -1,5 +1,5 @@
 import { bench, describe } from 'vitest';
-import { computeSkinMatrices, computeWorld, createPose } from '@marrow/core';
+import { computeSkinMatrices, computeWorld, createPose } from '@marrowjs/core';
 import { makeTreeSkeleton } from './fixtures.js';
 
 for (const bones of [100, 10_000]) {

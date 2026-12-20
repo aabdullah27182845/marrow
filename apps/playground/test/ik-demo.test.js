@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeWorld, createPose } from '@marrow/core';
+import { computeWorld, createPose } from '@marrowjs/core';
 import { CONSTRAINTS, SOLVERS, createIKDemo } from '../src/ik-demo.js';
 import { createTentacle } from '../src/tentacle.js';
 

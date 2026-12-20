@@ -1,4 +1,4 @@
-import { computeWorld, createPose, createSkeleton, quat } from '@marrow/core';
+import { computeWorld, createPose, createSkeleton, quat } from '@marrowjs/core';
 
 // A small humanoid: name, parent, bind-pose world position.
 const JOINTS = [

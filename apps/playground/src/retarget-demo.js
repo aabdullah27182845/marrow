@@ -1,5 +1,5 @@
-import { resetToBind } from '@marrow/core';
-import { autoBoneMap, createRetargeter, sampleClip } from '@marrow/anim';
+import { resetToBind } from '@marrowjs/core';
+import { autoBoneMap, createRetargeter, sampleClip } from '@marrowjs/anim';
 
 /** The second character: Mixamo names, bones along +Y, and quite different proportions. */
 export const TARGET_OPTIONS = Object.freeze({
@@ -19,11 +19,11 @@ export const TARGET_OPTIONS = Object.freeze({
 /**
  * Plays a clip on `source` and transfers it to `target` every frame, mapping bones by name with
  * `autoBoneMap`. Allocation-free per frame.
- * @param {import('@marrow/core').Skeleton} source
- * @param {import('@marrow/core').Skeleton} target
- * @param {Record<string, import('@marrow/anim').Clip>} clips Clips authored for `source`.
- * @param {import('@marrow/core').Pose} sourcePose Written every frame.
- * @param {import('@marrow/core').Pose} targetPose Written every frame.
+ * @param {import('@marrowjs/core').Skeleton} source
+ * @param {import('@marrowjs/core').Skeleton} target
+ * @param {Record<string, import('@marrowjs/anim').Clip>} clips Clips authored for `source`.
+ * @param {import('@marrowjs/core').Pose} sourcePose Written every frame.
+ * @param {import('@marrowjs/core').Pose} targetPose Written every frame.
  */
 export function createRetargetDemo(source, target, clips, sourcePose, targetPose) {
   const boneMap = autoBoneMap(source, target);

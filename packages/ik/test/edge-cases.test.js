@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createPose, createSkeleton, quat } from '@marrow/core';
-import { solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrow/ik';
+import { createPose, createSkeleton, quat } from '@marrowjs/core';
+import { solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrowjs/ik';
 import { distance, positionsOf, segmentLengths } from './helpers.js';
 
 /** A straight chain from the origin along `axis`, one bone per entry of `offsets`. */

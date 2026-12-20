@@ -1,9 +1,9 @@
-# @marrow/ik
+# @marrowjs/ik
 
-Inverse kinematics: an analytic two-bone solver for limbs, CCD and FABRIK for chains, and look-at for heads and eyes, with hinge, ball and twist constraints. Depends only on `@marrow/core`.
+Inverse kinematics: an analytic two-bone solver for limbs, CCD and FABRIK for chains, and look-at for heads and eyes, with hinge, ball and twist constraints. Depends only on `@marrowjs/core`.
 
 ```sh
-npm install @marrow/ik
+npm install @marrowjs/ik
 ```
 
 ## How solvers fit in a frame
@@ -11,9 +11,9 @@ npm install @marrow/ik
 IK adjusts a pose after something else has produced it, usually a clip or a blend:
 
 ```js
-import { computeWorld, createPose, resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
-import { solveTwoBone, solveLookAt } from '@marrow/ik';
+import { computeWorld, createPose, resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
+import { solveTwoBone, solveLookAt } from '@marrowjs/ik';
 
 const pose = createPose(skeleton);
 const leg = {

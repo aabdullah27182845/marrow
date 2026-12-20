@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { createPose } from '@marrow/core';
-import { createRetargeter } from '@marrow/anim';
+import { createPose } from '@marrowjs/core';
+import { createRetargeter } from '@marrowjs/anim';
 import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { seededRandom } from './helpers.js';
 import { humanoid, randomPose, randomQuat, sameOrder } from './humanoid.js';

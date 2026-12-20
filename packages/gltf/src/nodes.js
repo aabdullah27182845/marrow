@@ -1,5 +1,5 @@
 // @ts-check
-import { mat4 } from '@marrow/core';
+import { mat4 } from '@marrowjs/core';
 
 /**
  * Unique, non-empty name for every node. Unnamed nodes become `node_<index>`; repeated names

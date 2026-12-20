@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { createThreeSkeleton, createThreeSkeletonBridge, syncToThree } from '@marrow/three';
+import { createThreeSkeleton, createThreeSkeletonBridge, syncToThree } from '@marrowjs/three';
 import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { randomPose, randomSkeleton, seededRandom } from './helpers.js';
 

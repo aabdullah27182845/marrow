@@ -7,7 +7,7 @@ import {
   solveLookAt,
   solveTwoBone,
   twistConstraint,
-} from '@marrow/ik';
+} from '@marrowjs/ik';
 import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { randomChainSkeleton, randomPose, seededRandom } from './helpers.js';
 

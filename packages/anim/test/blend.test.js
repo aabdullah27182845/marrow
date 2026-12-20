@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createPose, createSkeleton, quat } from '@marrow/core';
-import { addPoses, applyMask, blendPoses, createMask, subtractPoses } from '@marrow/anim';
+import { createPose, createSkeleton, quat } from '@marrowjs/core';
+import { addPoses, applyMask, blendPoses, createMask, subtractPoses } from '@marrowjs/anim';
 import { expectClose, seededRandom } from './helpers.js';
 
 const BONES = 6;

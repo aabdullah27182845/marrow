@@ -1,9 +1,15 @@
-# @marrow/core
+# @marrowjs/core
 
 Maths, skeletons, poses, forward kinematics and skinning matrices. No runtime dependencies.
 
 ```js
-import { createSkeleton, createPose, computeWorld, computeSkinMatrices, quat } from '@marrow/core';
+import {
+  createSkeleton,
+  createPose,
+  computeWorld,
+  computeSkinMatrices,
+  quat,
+} from '@marrowjs/core';
 
 const skeleton = createSkeleton({
   names: ['hip', 'knee', 'ankle'],

@@ -6,7 +6,7 @@ import {
   createSkeleton,
   mat4,
   quat,
-} from '@marrow/core';
+} from '@marrowjs/core';
 import { expectClose, seededRandom } from './helpers.js';
 import { makeTreeSkeleton } from './fixtures.js';
 

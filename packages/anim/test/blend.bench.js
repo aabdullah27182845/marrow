@@ -1,12 +1,12 @@
 import { bench, describe } from 'vitest';
-import { createPose, createSkeleton } from '@marrow/core';
+import { createPose, createSkeleton } from '@marrowjs/core';
 import {
   addPoses,
   blendPoses,
   createBlendTree1D,
   createClip,
   createStateMachine,
-} from '@marrow/anim';
+} from '@marrowjs/anim';
 import { seededRandom } from './helpers.js';
 
 const BONES = 60;

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import pkg from '../package.json';
 
-describe('@marrow/three', () => {
+describe('@marrowjs/three', () => {
   it('resolves through its package exports', async () => {
-    const mod = await import('@marrow/three');
+    const mod = await import('@marrowjs/three');
     expect(Object.keys(mod).sort()).toEqual([
       'createThreeSkeleton',
       'createThreeSkeletonBridge',

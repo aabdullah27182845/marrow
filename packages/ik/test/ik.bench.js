@@ -1,5 +1,5 @@
 import { bench, describe } from 'vitest';
-import { solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrow/ik';
+import { solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrowjs/ik';
 import { randomChainSkeleton, randomPose, seededRandom } from './helpers.js';
 
 // Each call solves from the same starting pose toward a target that moves along a circle, so

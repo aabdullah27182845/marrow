@@ -9,8 +9,8 @@ const maps = new WeakMap();
  * Writes a Marrow pose into a Three.js skeleton, matching bones by name. Bones that exist on only
  * one side are left alone. The name match is worked out on the first call for each pair of
  * skeletons and cached, so later calls are allocation-free.
- * @param {import('@marrow/core').Skeleton} skeleton
- * @param {import('@marrow/core').Pose} pose A pose of `skeleton`.
+ * @param {import('@marrowjs/core').Skeleton} skeleton
+ * @param {import('@marrowjs/core').Pose} pose A pose of `skeleton`.
  * @param {ThreeSkeletonLike} threeSkeleton
  * @returns {ThreeSkeletonLike} threeSkeleton
  */
@@ -33,7 +33,7 @@ export function syncToThree(skeleton, pose, threeSkeleton) {
 
 /**
  * The Three bone index for each Marrow bone, or -1.
- * @param {import('@marrow/core').Skeleton} skeleton
+ * @param {import('@marrowjs/core').Skeleton} skeleton
  * @param {ThreeSkeletonLike} threeSkeleton
  */
 function mapFor(skeleton, threeSkeleton) {

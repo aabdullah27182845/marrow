@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { copyPose, createPose, createSkeleton, resetToBind } from '@marrow/core';
+import { copyPose, createPose, createSkeleton, resetToBind } from '@marrowjs/core';
 
 const skeleton = createSkeleton({
   names: ['root', 'child'],

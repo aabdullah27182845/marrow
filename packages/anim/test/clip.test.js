@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createClip } from '@marrow/anim';
+import { createClip } from '@marrowjs/anim';
 import { resolveTrackBones } from '../src/clip.js';
 
 const track = (overrides = {}) => ({

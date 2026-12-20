@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import pkg from '../package.json';
 
-describe('@marrow/core', () => {
+describe('@marrowjs/core', () => {
   it('resolves through its package exports', async () => {
-    const mod = await import('@marrow/core');
+    const mod = await import('@marrowjs/core');
     expect(typeof mod).toBe('object');
   });
 

@@ -20,4 +20,4 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run coverage
-      - run: npm run build -w @marrow/playground
+      - run: npm run build -w @marrowjs/playground

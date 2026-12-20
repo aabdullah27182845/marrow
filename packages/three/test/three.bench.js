@@ -1,7 +1,7 @@
 import { bench, describe } from 'vitest';
 import * as THREE from 'three';
-import { computeSkinMatrices, computeWorld } from '@marrow/core';
-import { createThreeSkeleton, syncToThree } from '@marrow/three';
+import { computeSkinMatrices, computeWorld } from '@marrowjs/core';
+import { createThreeSkeleton, syncToThree } from '@marrowjs/three';
 import { randomPose, randomSkeleton, seededRandom } from './helpers.js';
 
 const BONES = 100;

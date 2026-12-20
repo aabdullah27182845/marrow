@@ -5,7 +5,7 @@ import {
   solveCCD,
   solveFABRIK,
   twistConstraint,
-} from '@marrow/ik';
+} from '@marrowjs/ik';
 import {
   copyPose,
   distance,

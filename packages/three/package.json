@@ -1,5 +1,5 @@
 {
-  "name": "@marrow/three",
+  "name": "@marrowjs/three",
   "version": "0.1.0",
   "description": "Three.js adapter for Marrow skeletons.",
   "keywords": [
@@ -30,7 +30,7 @@
     "node": ">=20.19.0"
   },
   "dependencies": {
-    "@marrow/core": "0.1.0"
+    "@marrowjs/core": "0.1.0"
   },
   "peerDependencies": {
     "three": ">=0.150.0"

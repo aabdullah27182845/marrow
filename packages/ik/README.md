@@ -1,10 +1,10 @@
-# @marrow/ik
+# @marrowjs/ik
 
-Inverse kinematics: two-bone, CCD, FABRIK and look-at solvers, with hinge, ball and twist constraints. Depends only on `@marrow/core`.
+Inverse kinematics: two-bone, CCD, FABRIK and look-at solvers, with hinge, ball and twist constraints. Depends only on `@marrowjs/core`.
 
 ```js
-import { createPose } from '@marrow/core';
-import { solveTwoBone, solveFABRIK, solveLookAt, hingeConstraint } from '@marrow/ik';
+import { createPose } from '@marrowjs/core';
+import { solveTwoBone, solveFABRIK, solveLookAt, hingeConstraint } from '@marrowjs/ik';
 
 const pose = createPose(skeleton);
 

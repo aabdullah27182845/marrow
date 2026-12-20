@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { computeWorld, createPose } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
-import { loadGLTF } from '@marrow/gltf';
+import { computeWorld, createPose } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
+import { loadGLTF } from '@marrowjs/gltf';
 import { embedBuffer, encodeGLB } from '../scripts/gltf-writer.js';
 import { buildTentacle } from '../scripts/tentacle.js';
 

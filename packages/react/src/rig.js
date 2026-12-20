@@ -1,10 +1,10 @@
 // @ts-check
 import { createContext, createElement, useContext, useMemo } from 'react';
-import { createPose, createSkeleton } from '@marrow/core';
+import { createPose, createSkeleton } from '@marrowjs/core';
 
-/** @typedef {import('@marrow/core').Skeleton} Skeleton */
-/** @typedef {import('@marrow/core').SkeletonData} SkeletonData */
-/** @typedef {{ skeleton: Skeleton, pose: import('@marrow/core').Pose }} Rig */
+/** @typedef {import('@marrowjs/core').Skeleton} Skeleton */
+/** @typedef {import('@marrowjs/core').SkeletonData} SkeletonData */
+/** @typedef {{ skeleton: Skeleton, pose: import('@marrowjs/core').Pose }} Rig */
 
 /** @type {import('react').Context<Rig | null>} */
 export const RigContext = createContext(/** @type {Rig | null} */ (null));

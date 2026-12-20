@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { createElement } from 'react';
-import { createPose, createSkeleton } from '@marrow/core';
-import { createAnimationClock, useIK } from '@marrow/react';
+import { createPose, createSkeleton } from '@marrowjs/core';
+import { createAnimationClock, useIK } from '@marrowjs/react';
 import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { probe, render } from './render.js';
 

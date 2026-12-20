@@ -1,6 +1,6 @@
 // @ts-check
 import { useCallback, useContext, useEffect, useRef } from 'react';
-import { solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrow/ik';
+import { solveCCD, solveFABRIK, solveLookAt, solveTwoBone } from '@marrowjs/ik';
 import { RigContext } from './rig.js';
 
 const SOLVERS = {
@@ -13,8 +13,8 @@ const BONE_FIELDS = ['root', 'mid', 'tip', 'bone'];
 
 /**
  * @typedef {object} IKHookOptions
- * @property {keyof typeof SOLVERS} solver Which `@marrow/ik` solver to run.
- * @property {import('@marrow/core').Skeleton} [skeleton] Defaults to the `RigProvider`'s.
+ * @property {keyof typeof SOLVERS} solver Which `@marrowjs/ik` solver to run.
+ * @property {import('@marrowjs/core').Skeleton} [skeleton] Defaults to the `RigProvider`'s.
  * Every other field goes to the solver as is, except that `root`, `mid`, `tip`, `bone` and the
  * entries of `chain` may be bone names instead of indices.
  */
@@ -38,7 +38,7 @@ export function useIK(options) {
 
   const solve = useCallback(
     /**
-     * @param {import('@marrow/core').Pose} [pose] Defaults to the `RigProvider`'s pose.
+     * @param {import('@marrowjs/core').Pose} [pose] Defaults to the `RigProvider`'s pose.
      * @returns {boolean}
      */
     (pose) => {

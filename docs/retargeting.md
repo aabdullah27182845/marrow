@@ -1,10 +1,10 @@
 # Retargeting
 
-Retargeting plays an animation made for one skeleton on another: a different height, different limb lengths, different bone names, or bones whose rest rotations point another way. `@marrow/anim` does it in two steps.
+Retargeting plays an animation made for one skeleton on another: a different height, different limb lengths, different bone names, or bones whose rest rotations point another way. `@marrowjs/anim` does it in two steps.
 
 ```js
-import { autoBoneMap, createRetargeter, sampleClip } from '@marrow/anim';
-import { createPose, resetToBind } from '@marrow/core';
+import { autoBoneMap, createRetargeter, sampleClip } from '@marrowjs/anim';
+import { createPose, resetToBind } from '@marrowjs/core';
 
 const boneMap = autoBoneMap(source, target); // { hips: 'mixamorig:Hips', ... }
 const retarget = createRetargeter(source, target, boneMap);
@@ -46,7 +46,7 @@ The map is a plain object, so it can be edited before it's passed to `createReta
 
 - **Both bind poses must be the same stance.** Rotations transfer relative to each bind pose, so a T-pose source on an A-pose target keeps the arms about 45° apart for the whole clip. Put both rigs in the same stance first, or correct the target's bind rotations.
 - **Uniform proportions only.** Root motion scales by a single ratio. A character with much longer legs but the same torso moves its hips by the leg ratio, which is usually right, but nothing adjusts stride or arm swing to the new proportions.
-- **No foot or hand contact.** Feet that were planted in the source can slide or sink on the target, especially when legs change length a lot or bones are unmapped. Fixing this needs IK (for example `solveTwoBone` from `@marrow/ik`) run after `apply`.
+- **No foot or hand contact.** Feet that were planted in the source can slide or sink on the target, especially when legs change length a lot or bones are unmapped. Fixing this needs IK (for example `solveTwoBone` from `@marrowjs/ik`) run after `apply`.
 - **Only roots translate.** Animated translations on non-root bones (stretchy limbs, facial bones) are replaced by the target's bind translations.
 - **Non-uniform scale and shear** in bind poses aren't accounted for. Scales transfer per axis as ratios, which is only exact for uniform scale.
 - **Twist distribution differs.** When the target has twist bones or extra spine bones the source lacks, they stay at bind while their mapped neighbours take the whole rotation.

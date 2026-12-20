@@ -1,6 +1,6 @@
 # 0001: The project is called Marrow
 
-- **Status:** accepted
+- **Status:** accepted; the scope is amended by [ADR 0014](./0014-npm-scope.md), which renames the packages to `@marrowjs/*`
 - **Date:** 2026-12-10
 
 ## Context

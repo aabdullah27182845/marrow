@@ -1,5 +1,5 @@
 // @ts-check
-import { createPose, createSkeleton } from '@marrow/core';
+import { createPose, createSkeleton } from '@marrowjs/core';
 
 /**
  * @typedef {object} ThreeBoneLike The parts of a `THREE.Bone` the adapter uses.
@@ -87,7 +87,7 @@ export function createThreeSkeletonBridge(source) {
   /**
    * Writes a pose into the Three bones' local transforms. Allocation-free. Three.js recomputes
    * the bone matrices when it renders.
-   * @param {import('@marrow/core').Pose} [from] Defaults to the bridge's own `pose`.
+   * @param {import('@marrowjs/core').Pose} [from] Defaults to the bridge's own `pose`.
    */
   function applyPose(from = pose) {
     const t = from.translations;
@@ -104,7 +104,7 @@ export function createThreeSkeletonBridge(source) {
   /**
    * Reads the Three bones' current local transforms into a pose, for example after a
    * `THREE.AnimationMixer` update. Allocation-free.
-   * @param {import('@marrow/core').Pose} [out] Defaults to the bridge's own `pose`.
+   * @param {import('@marrowjs/core').Pose} [out] Defaults to the bridge's own `pose`.
    */
   function readPose(out = pose) {
     for (let i = 0; i < n; i++) {

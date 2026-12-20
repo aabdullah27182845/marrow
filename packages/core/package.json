@@ -1,5 +1,5 @@
 {
-  "name": "@marrow/core",
+  "name": "@marrowjs/core",
   "version": "0.1.0",
   "description": "Maths, skeletons, poses, forward kinematics and skinning matrices.",
   "keywords": [

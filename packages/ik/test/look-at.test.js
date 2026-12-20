@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { computeWorld, mat4, quat, vec3 } from '@marrow/core';
-import { solveLookAt } from '@marrow/ik';
+import { computeWorld, mat4, quat, vec3 } from '@marrowjs/core';
+import { solveLookAt } from '@marrowjs/ik';
 import {
   copyPose,
   positionsOf,

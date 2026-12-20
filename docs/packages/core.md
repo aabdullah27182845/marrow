@@ -1,9 +1,9 @@
-# @marrow/core
+# @marrowjs/core
 
 Maths, skeletons, poses, forward kinematics and skinning matrices. Every other Marrow package builds on these types. No runtime dependencies.
 
 ```sh
-npm install @marrow/core
+npm install @marrowjs/core
 ```
 
 ## Concepts
@@ -23,7 +23,13 @@ pose.scales; // Float32Array(3n)
 ## Example
 
 ```js
-import { createSkeleton, createPose, computeWorld, computeSkinMatrices, quat } from '@marrow/core';
+import {
+  createSkeleton,
+  createPose,
+  computeWorld,
+  computeSkinMatrices,
+  quat,
+} from '@marrowjs/core';
 
 const skeleton = createSkeleton({
   names: ['hip', 'knee', 'ankle'],
@@ -65,7 +71,7 @@ The ankle's world position is `world[2 * 16 + 12]`, `world[2 * 16 + 13]` and `wo
 | `bindScales`       | Optional, `3n` numbers. Defaults to ones                                           |
 | `inverseBind`      | Optional, `16n` numbers. Defaults to the inverse of the bind pose's world matrices |
 
-The skeleton has `boneCount`, `names`, `parents` (`Int16Array`), `bindTranslations`, `bindRotations`, `bindScales`, `inverseBind` and `indexOf(name)`, which returns `-1` for unknown names. Up to 32,767 bones are supported. glTF skins supply their own inverse bind matrices, which may differ from the bind pose; `@marrow/gltf` passes them through.
+The skeleton has `boneCount`, `names`, `parents` (`Int16Array`), `bindTranslations`, `bindRotations`, `bindScales`, `inverseBind` and `indexOf(name)`, which returns `-1` for unknown names. Up to 32,767 bones are supported. glTF skins supply their own inverse bind matrices, which may differ from the bind pose; `@marrowjs/gltf` passes them through.
 
 ## Forward kinematics
 

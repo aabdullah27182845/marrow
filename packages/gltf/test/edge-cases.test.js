@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadGLTF } from '@marrow/gltf';
+import { loadGLTF } from '@marrowjs/gltf';
 import { encodeGLB } from '../scripts/gltf-writer.js';
 import { buildTentacle } from '../scripts/tentacle.js';
 

@@ -1,5 +1,5 @@
 // @ts-check
-import { computeWorld } from '@marrow/core';
+import { computeWorld } from '@marrowjs/core';
 import { constrainAt } from './constraints.js';
 import {
   conjAt,

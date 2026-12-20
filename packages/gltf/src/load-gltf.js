@@ -8,7 +8,7 @@ import { buildSkin } from './skins.js';
 /**
  * @typedef {object} GLTFResult
  * @property {import('./skins.js').Skeleton[]} skeletons One skeleton per glTF skin.
- * @property {ReturnType<typeof import('@marrow/anim').createClip>[]} clips One clip per glTF animation.
+ * @property {ReturnType<typeof import('@marrowjs/anim').createClip>[]} clips One clip per glTF animation.
  * @property {import('./meshes.js').Mesh[]} meshes Vertex data with joints remapped to bones.
  * @property {import('./skins.js').SkinInfo[]} skins Skeletons with their joint and node maps,
  *   in the same order as `skeletons`.

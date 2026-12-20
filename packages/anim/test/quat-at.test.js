@@ -1,5 +1,5 @@
 import { describe, it } from 'vitest';
-import { quat } from '@marrow/core';
+import { quat } from '@marrowjs/core';
 import { conjMulAt, mulAt, normalizeAt, rotateAt, worldRotations } from '../src/quat-at.js';
 import { expectClose } from './helpers.js';
 

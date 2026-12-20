@@ -1,4 +1,4 @@
-import { computeWorld, createPose, createSkeleton, quat } from '@marrow/core';
+import { computeWorld, createPose, createSkeleton, quat } from '@marrowjs/core';
 
 /**
  * Deterministic pseudo-random numbers in [0, 1) (mulberry32).
@@ -106,7 +106,7 @@ export function segmentLengths(points) {
 
 /**
  * How far, in radians, a bone's local rotation lies outside a constraint (0 when inside).
- * Written against `@marrow/core` rather than the solver's own kernels, as an independent check.
+ * Written against `@marrowjs/core` rather than the solver's own kernels, as an independent check.
  */
 export function violation(constraint, bindRotation, localRotation) {
   const r = quat.multiply(quat.create(), quat.invert(quat.create(), bindRotation), localRotation);

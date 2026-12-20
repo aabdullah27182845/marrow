@@ -1,4 +1,4 @@
-import { resetToBind } from '@marrow/core';
+import { resetToBind } from '@marrowjs/core';
 import {
   ballConstraint,
   hingeConstraint,
@@ -7,7 +7,7 @@ import {
   solveLookAt,
   solveTwoBone,
   twistConstraint,
-} from '@marrow/ik';
+} from '@marrowjs/ik';
 
 export const SOLVERS = [
   { id: 'two-bone', label: 'Two-bone' },
@@ -38,8 +38,8 @@ export const CONSTRAINTS = [
  *
  * Two-bone treats the chain as a limb from the first joint to the last, bending at the middle
  * one; the bones in between are carried along. Look-at aims the whole chain from its root.
- * @param {ReturnType<typeof import('@marrow/core').createSkeleton>} skeleton A single chain.
- * @param {ReturnType<typeof import('@marrow/core').createPose>} pose
+ * @param {ReturnType<typeof import('@marrowjs/core').createSkeleton>} skeleton A single chain.
+ * @param {ReturnType<typeof import('@marrowjs/core').createPose>} pose
  */
 export function createIKDemo(skeleton, pose) {
   const last = skeleton.boneCount - 1;

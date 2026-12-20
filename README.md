@@ -20,27 +20,27 @@ Marrow is not a renderer and not an authoring tool. It takes a skeleton and some
 
 ## Packages
 
-| Package         | What it does                                                              |
-| --------------- | ------------------------------------------------------------------------- |
-| `@marrow/core`  | vec3, quat and mat4 maths, skeletons, poses, forward kinematics, skinning |
-| `@marrow/ik`    | Two-bone, CCD, FABRIK and look-at solvers, plus joint constraints         |
-| `@marrow/anim`  | Clips, sampling, blending, blend trees, state machines, retargeting       |
-| `@marrow/gltf`  | A small `.gltf` / `.glb` parser for skins and animations                  |
-| `@marrow/three` | Connects Marrow skeletons and poses to `THREE.Skeleton` and `SkinnedMesh` |
-| `@marrow/react` | Hooks and providers that keep per-frame data out of React state           |
+| Package           | What it does                                                              |
+| ----------------- | ------------------------------------------------------------------------- |
+| `@marrowjs/core`  | vec3, quat and mat4 maths, skeletons, poses, forward kinematics, skinning |
+| `@marrowjs/ik`    | Two-bone, CCD, FABRIK and look-at solvers, plus joint constraints         |
+| `@marrowjs/anim`  | Clips, sampling, blending, blend trees, state machines, retargeting       |
+| `@marrowjs/gltf`  | A small `.gltf` / `.glb` parser for skins and animations                  |
+| `@marrowjs/three` | Connects Marrow skeletons and poses to `THREE.Skeleton` and `SkinnedMesh` |
+| `@marrowjs/react` | Hooks and providers that keep per-frame data out of React state           |
 
 There is also `apps/playground`, a Vite and React app for trying every feature in the browser.
 
 ## Quick start
 
 ```sh
-npm install @marrow/core @marrow/anim @marrow/gltf
+npm install @marrowjs/core @marrowjs/anim @marrowjs/gltf
 ```
 
 ```js
-import { computeWorld, createPose, resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
-import { loadGLTF } from '@marrow/gltf';
+import { computeWorld, createPose, resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
+import { loadGLTF } from '@marrowjs/gltf';
 
 const { skeletons, clips } = loadGLTF(await (await fetch('hero.glb')).arrayBuffer());
 const pose = createPose(skeletons[0]);
@@ -59,10 +59,10 @@ That's a skinned character's world matrices every frame, with no per-frame alloc
 Load with Three's own `GLTFLoader`, then let Marrow animate the mesh: here a walk with the head turned toward the camera.
 
 ```js
-import { resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
-import { solveLookAt } from '@marrow/ik';
-import { createThreeSkeletonBridge } from '@marrow/three';
+import { resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
+import { solveLookAt } from '@marrowjs/ik';
+import { createThreeSkeletonBridge } from '@marrowjs/three';
 
 const mesh = gltf.scene.getObjectByProperty('isSkinnedMesh', true);
 const { skeleton, pose, applyPose } = createThreeSkeletonBridge(mesh);
@@ -133,7 +133,7 @@ git clone git@github.com:aabdullah27182845/marrow.git
 cd marrow
 npm install
 npm run lint && npm test
-npm run dev -w @marrow/playground   # open the playground at http://localhost:5173
+npm run dev -w @marrowjs/playground   # open the playground at http://localhost:5173
 ```
 
 You need Node 20.19 or newer.

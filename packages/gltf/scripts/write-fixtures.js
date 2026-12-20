@@ -1,4 +1,4 @@
-// Regenerates the tentacle fixtures. Run with `npm run fixtures -w @marrow/gltf`.
+// Regenerates the tentacle fixtures. Run with `npm run fixtures -w @marrowjs/gltf`.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

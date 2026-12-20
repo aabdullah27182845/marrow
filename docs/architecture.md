@@ -4,14 +4,14 @@ This page explains how Marrow is put together: the packages and what depends on 
 
 ## Packages
 
-| Package         | Depends on                 | Purpose                                           |
-| --------------- | -------------------------- | ------------------------------------------------- |
-| `@marrow/core`  | nothing                    | Maths, skeletons, poses, FK, skinning matrices    |
-| `@marrow/ik`    | `core`                     | IK solvers and joint constraints                  |
-| `@marrow/anim`  | nothing at runtime         | Clips, blending, state machines, retargeting      |
-| `@marrow/gltf`  | `core`, `anim`             | glTF 2.0 loading into skeletons, clips and meshes |
-| `@marrow/three` | `core`, peer `three`       | Bridges to `THREE.Skeleton` and `SkinnedMesh`     |
-| `@marrow/react` | `core`, `ik`, peer `react` | Frame clock, skeleton and IK hooks, `RigProvider` |
+| Package           | Depends on                 | Purpose                                           |
+| ----------------- | -------------------------- | ------------------------------------------------- |
+| `@marrowjs/core`  | nothing                    | Maths, skeletons, poses, FK, skinning matrices    |
+| `@marrowjs/ik`    | `core`                     | IK solvers and joint constraints                  |
+| `@marrowjs/anim`  | nothing at runtime         | Clips, blending, state machines, retargeting      |
+| `@marrowjs/gltf`  | `core`, `anim`             | glTF 2.0 loading into skeletons, clips and meshes |
+| `@marrowjs/three` | `core`, peer `three`       | Bridges to `THREE.Skeleton` and `SkinnedMesh`     |
+| `@marrowjs/react` | `core`, `ik`, peer `react` | Frame clock, skeleton and IK hooks, `RigProvider` |
 
 - `core`, `ik`, `anim` and `gltf` have no third-party runtime dependencies. They may depend on each other ([ADR 0006](./adr/0006-internal-dependencies.md)). `anim` doesn't import `core` at runtime: it works on anything shaped like a skeleton or pose.
 - `three` and `react` are thin adapters. Their frameworks are peer dependencies, so apps keep control of the versions.

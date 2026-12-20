@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createPose, createSkeleton, quat } from '@marrow/core';
-import { createRetargeter } from '@marrow/anim';
+import { createPose, createSkeleton, quat } from '@marrowjs/core';
+import { createRetargeter } from '@marrowjs/anim';
 import { expectClose, seededRandom } from './helpers.js';
 import { humanoid, jointPositions, randomPose, randomQuat, sameOrder } from './humanoid.js';
 

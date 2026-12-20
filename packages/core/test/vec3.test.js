@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vec3 } from '@marrow/core';
+import { vec3 } from '@marrowjs/core';
 import { expectClose } from './helpers.js';
 
 describe('vec3', () => {

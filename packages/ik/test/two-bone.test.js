@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createPose, createSkeleton } from '@marrow/core';
-import { solveTwoBone } from '@marrow/ik';
+import { createPose, createSkeleton } from '@marrowjs/core';
+import { solveTwoBone } from '@marrowjs/ik';
 import {
   copyPose,
   distance,

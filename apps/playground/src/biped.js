@@ -1,4 +1,4 @@
-import { createSkeleton, quat } from '@marrow/core';
+import { createSkeleton, quat } from '@marrowjs/core';
 import { addBox } from './box.js';
 
 // name, parent, Mixamo name. The figure faces +Z with its left side on +X.

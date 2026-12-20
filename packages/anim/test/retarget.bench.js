@@ -1,6 +1,6 @@
 import { bench, describe } from 'vitest';
-import { createPose, createSkeleton } from '@marrow/core';
-import { autoBoneMap, createRetargeter } from '@marrow/anim';
+import { createPose, createSkeleton } from '@marrowjs/core';
+import { autoBoneMap, createRetargeter } from '@marrowjs/anim';
 import { seededRandom } from './helpers.js';
 import { randomQuat } from './humanoid.js';
 

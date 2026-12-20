@@ -1,9 +1,9 @@
 // @ts-check
-import { createSkeleton } from '@marrow/core';
+import { createSkeleton } from '@marrowjs/core';
 import { readAccessor } from './accessors.js';
 import { nodeTRS } from './nodes.js';
 
-/** @typedef {ReturnType<typeof import('@marrow/core').createSkeleton>} Skeleton */
+/** @typedef {ReturnType<typeof import('@marrowjs/core').createSkeleton>} Skeleton */
 
 /**
  * A glTF skin converted to a Marrow skeleton, plus the index maps needed to use it.

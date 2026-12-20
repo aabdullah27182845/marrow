@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { computeSkinMatrices, computeWorld, createPose, resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
+import { computeSkinMatrices, computeWorld, createPose, resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
 import { createBiped } from '../src/biped.js';
 import { createBipedClips } from '../src/biped-clips.js';
 import { skinVertices } from './skinning.js';

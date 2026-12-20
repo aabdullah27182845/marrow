@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { computeSkinMatrices, computeWorld } from '@marrow/core';
-import { createThreeSkeleton, createThreeSkeletonBridge, syncToThree } from '@marrow/three';
+import { computeSkinMatrices, computeWorld } from '@marrowjs/core';
+import { createThreeSkeleton, createThreeSkeletonBridge, syncToThree } from '@marrowjs/three';
 import { closeTo, randomPose, randomSkeleton, seededRandom } from './helpers.js';
 
 const EPS = 1e-5;

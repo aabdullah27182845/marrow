@@ -1,9 +1,9 @@
-# @marrow/three
+# @marrowjs/three
 
-Connects Marrow skeletons and poses to Three.js. `three` 0.150 or later is a peer dependency; otherwise the package depends only on `@marrow/core`.
+Connects Marrow skeletons and poses to Three.js. `three` 0.150 or later is a peer dependency; otherwise the package depends only on `@marrowjs/core`.
 
 ```sh
-npm install @marrow/three @marrow/core three
+npm install @marrowjs/three @marrowjs/core three
 ```
 
 There are two directions to work in: animate a mesh that Three.js loaded, or draw a Marrow skeleton with Three.js.
@@ -12,10 +12,10 @@ There are two directions to work in: animate a mesh that Three.js loaded, or dra
 
 ```js
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createThreeSkeletonBridge } from '@marrow/three';
-import { resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
-import { solveLookAt } from '@marrow/ik';
+import { createThreeSkeletonBridge } from '@marrowjs/three';
+import { resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
+import { solveLookAt } from '@marrowjs/ik';
 
 const gltf = await new GLTFLoader().loadAsync('hero.glb');
 scene.add(gltf.scene);
@@ -47,11 +47,11 @@ The bridge returns:
 
 ## Draw a Marrow skeleton with Three.js
 
-When the skeleton comes from Marrow (`@marrow/gltf`, procedural code, a retargeter), build a matching `THREE.Skeleton` once and sync the pose into it every frame:
+When the skeleton comes from Marrow (`@marrowjs/gltf`, procedural code, a retargeter), build a matching `THREE.Skeleton` once and sync the pose into it every frame:
 
 ```js
 import * as THREE from 'three';
-import { createThreeSkeleton, syncToThree } from '@marrow/three';
+import { createThreeSkeleton, syncToThree } from '@marrowjs/three';
 
 const threeSkeleton = createThreeSkeleton(skeleton); // bone i is Marrow bone i
 const group = new THREE.Group();

@@ -1,5 +1,5 @@
 {
-  "name": "@marrow/react",
+  "name": "@marrowjs/react",
   "version": "0.1.0",
   "description": "React bindings for Marrow.",
   "keywords": [
@@ -29,8 +29,8 @@
     "node": ">=20.19.0"
   },
   "dependencies": {
-    "@marrow/core": "0.1.0",
-    "@marrow/ik": "0.1.0"
+    "@marrowjs/core": "0.1.0",
+    "@marrowjs/ik": "0.1.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0"

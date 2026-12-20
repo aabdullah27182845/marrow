@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { loadGLTF } from '@marrow/gltf';
+import { loadGLTF } from '@marrowjs/gltf';
 
 const SAMPLE_URL = `${import.meta.env.BASE_URL}tentacle.glb`;
 

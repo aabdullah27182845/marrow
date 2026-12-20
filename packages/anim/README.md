@@ -1,10 +1,10 @@
-# @marrow/anim
+# @marrowjs/anim
 
 Animation clips, sampling, blending, additive layers, masks, 1D blend trees and state machines with cross-fades, and retargeting between skeletons. No runtime dependencies.
 
 ```js
-import { createPose, resetToBind } from '@marrow/core';
-import { createClip, sampleClip } from '@marrow/anim';
+import { createPose, resetToBind } from '@marrowjs/core';
+import { createClip, sampleClip } from '@marrowjs/anim';
 
 const clip = createClip({
   name: 'nod',
@@ -29,7 +29,7 @@ function frame(seconds) {
 ## Blend trees and state machines
 
 ```js
-import { createBlendTree1D, createStateMachine } from '@marrow/anim';
+import { createBlendTree1D, createStateMachine } from '@marrowjs/anim';
 
 // Clips placed along a speed parameter, played in step so feet stay in phase.
 const locomotion = createBlendTree1D({
@@ -62,7 +62,7 @@ function frame(dt) {
 ## Retargeting
 
 ```js
-import { autoBoneMap, createRetargeter } from '@marrow/anim';
+import { autoBoneMap, createRetargeter } from '@marrowjs/anim';
 
 const retarget = createRetargeter(source, target, autoBoneMap(source, target));
 retarget.apply(sourcePose, targetPose); // every frame, after posing the source

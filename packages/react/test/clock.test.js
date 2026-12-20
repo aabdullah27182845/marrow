@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
-import { createAnimationClock, useAnimationClock } from '@marrow/react';
+import { createAnimationClock, useAnimationClock } from '@marrowjs/react';
 import { probe, render } from './render.js';
 
 describe('createAnimationClock', () => {

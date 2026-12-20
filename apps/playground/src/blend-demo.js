@@ -1,4 +1,4 @@
-import { createPose, resetToBind } from '@marrow/core';
+import { createPose, resetToBind } from '@marrowjs/core';
 import {
   applyMask,
   blendPoses,
@@ -6,7 +6,7 @@ import {
   createMask,
   createStateMachine,
   sampleClip,
-} from '@marrow/anim';
+} from '@marrowjs/anim';
 
 export const DEMOS = [
   { id: 'two-clip', label: 'Two clips' },
@@ -33,8 +33,8 @@ export const MAX_SPEED = 4.5;
 /**
  * Wires the blending demos to one skeleton and its clips. Every frame `update` advances the
  * active demo and writes a full pose; nothing is allocated per frame.
- * @param {ReturnType<typeof import('@marrow/core').createSkeleton>} skeleton
- * @param {Record<string, ReturnType<typeof import('@marrow/anim').createClip>>} clips Needs
+ * @param {ReturnType<typeof import('@marrowjs/core').createSkeleton>} skeleton
+ * @param {Record<string, ReturnType<typeof import('@marrowjs/anim').createClip>>} clips Needs
  *   `idle`, `walk`, `run` and `wave`.
  * @param {ReturnType<typeof createPose>} pose Written by `update`.
  */

@@ -13,7 +13,7 @@ Sections 6.5 and 6.6 of the [brief](../brief.md) name `createThreeSkeletonBridge
 
 **`syncToThree` matches by name.** It's meant for skeletons built separately (a Three rig and a Marrow skeleton from the same file, or one from `createThreeSkeleton`), so index order can't be assumed. The match is cached per pair of skeletons in a `WeakMap`, which keeps calls allocation-free without a factory.
 
-**`createThreeSkeleton` was added.** It builds a `THREE.Skeleton` from a Marrow skeleton, keeping bone order, so mesh joint indices from `@marrow/gltf` work unchanged. Without it, Marrow users drawing with Three would each write the same bone-building code, and the playground needed it to move from CPU to GPU skinning.
+**`createThreeSkeleton` was added.** It builds a `THREE.Skeleton` from a Marrow skeleton, keeping bone order, so mesh joint indices from `@marrowjs/gltf` work unchanged. Without it, Marrow users drawing with Three would each write the same bone-building code, and the playground needed it to move from CPU to GPU skinning.
 
 **Only local transforms are written.** The adapters set `position`, `quaternion` and `scale`, and Three computes world and skinning matrices when it renders. Writing matrices directly would mean turning off `matrixAutoUpdate` on the user's bones, which breaks other code that moves them. The golden tests show both libraries reach the same matrices from the same local transforms.
 

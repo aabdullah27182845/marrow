@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
-import { computeWorld, createPose, createSkeleton } from '@marrow/core';
-import { RigProvider, useIK, useRig } from '@marrow/react';
+import { computeWorld, createPose, createSkeleton } from '@marrowjs/core';
+import { RigProvider, useIK, useRig } from '@marrowjs/react';
 import { probe, render } from './render.js';
 
 // A straight arm along +Y: shoulder, elbow, wrist, each 1 unit apart.

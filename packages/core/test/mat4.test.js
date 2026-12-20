@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mat4, quat } from '@marrow/core';
+import { mat4, quat } from '@marrowjs/core';
 import { expectClose, expectSameRotation } from './helpers.js';
 
 const S = Math.SQRT1_2;

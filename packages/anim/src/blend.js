@@ -2,7 +2,7 @@
 import { addBone, amount, blendBone, subtractBone } from './bone-blend.js';
 
 /**
- * Anything shaped like a `@marrow/core` pose. Every pose passed to one call must have the same
+ * Anything shaped like a `@marrowjs/core` pose. Every pose passed to one call must have the same
  * bone count.
  * @typedef {object} PoseLike
  * @property {Float32Array} translations Length `3n`.

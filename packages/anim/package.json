@@ -1,5 +1,5 @@
 {
-  "name": "@marrow/anim",
+  "name": "@marrowjs/anim",
   "version": "0.1.0",
   "description": "Animation clips, sampling, blending, state machines and retargeting.",
   "keywords": [
@@ -31,6 +31,6 @@
     "node": ">=20.19.0"
   },
   "devDependencies": {
-    "@marrow/core": "0.1.0"
+    "@marrowjs/core": "0.1.0"
   }
 }

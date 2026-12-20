@@ -2,17 +2,17 @@
 
 A Vite and React app for trying Marrow in the browser, with four modes.
 
-- **Clips** loads the generated tentacle asset with `@marrow/gltf`, samples the selected clip with `@marrow/anim`, runs forward kinematics with `@marrow/core`, and draws the result with Three.js.
-- **IK** builds a nine-joint tentacle in code (`src/tentacle.js`) and solves it toward a target you drag with a gizmo, using `@marrow/ik`. Open it directly at `/#ik`.
-- **Blending** plays procedural idle, walk, run and wave clips (`src/biped-clips.js`) on a blocky biped built in code (`src/biped.js`), mixed with `@marrow/anim`'s blending functions. Open it directly at `/#blend`.
-- **Retarget** plays those clips on the biped and retargets them, with `@marrow/anim`'s `autoBoneMap` and `createRetargeter`, onto a second biped with longer legs, a shorter torso, Mixamo bone names and bones that point along their local +Y. Open it directly at `/#retarget`.
+- **Clips** loads the generated tentacle asset with `@marrowjs/gltf`, samples the selected clip with `@marrowjs/anim`, runs forward kinematics with `@marrowjs/core`, and draws the result with Three.js.
+- **IK** builds a nine-joint tentacle in code (`src/tentacle.js`) and solves it toward a target you drag with a gizmo, using `@marrowjs/ik`. Open it directly at `/#ik`.
+- **Blending** plays procedural idle, walk, run and wave clips (`src/biped-clips.js`) on a blocky biped built in code (`src/biped.js`), mixed with `@marrowjs/anim`'s blending functions. Open it directly at `/#blend`.
+- **Retarget** plays those clips on the biped and retargets them, with `@marrowjs/anim`'s `autoBoneMap` and `createRetargeter`, onto a second biped with longer legs, a shorter torso, Mixamo bone names and bones that point along their local +Y. Open it directly at `/#retarget`.
 
-Meshes are `THREE.SkinnedMesh`es skinned on the GPU. `src/rig-view.js` builds a matching `THREE.Skeleton` with `@marrow/three`'s `createThreeSkeleton` and writes each frame's pose into it with `syncToThree`. The frame loop is `@marrow/react`'s `useAnimationClock`: `App.jsx` subscribes the viewport's `frame(dt)` to it, so frames never re-render React.
+Meshes are `THREE.SkinnedMesh`es skinned on the GPU. `src/rig-view.js` builds a matching `THREE.Skeleton` with `@marrowjs/three`'s `createThreeSkeleton` and writes each frame's pose into it with `syncToThree`. The frame loop is `@marrowjs/react`'s `useAnimationClock`: `App.jsx` subscribes the viewport's `frame(dt)` to it, so frames never re-render React.
 
 ```sh
-npm run dev -w @marrow/playground      # start the dev server
-npm run build -w @marrow/playground    # build a static site into apps/playground/dist
-npm run preview -w @marrow/playground  # serve the built site
+npm run dev -w @marrowjs/playground      # start the dev server
+npm run build -w @marrowjs/playground    # build a static site into apps/playground/dist
+npm run preview -w @marrowjs/playground  # serve the built site
 ```
 
 In clip mode you can open your own `.glb` or `.gltf` file (with embedded buffers) from the side panel. The panel also has clip selection, play and pause, scrubbing, speed, looping, and mesh and bone visibility.

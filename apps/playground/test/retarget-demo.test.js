@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeWorld, createPose } from '@marrow/core';
+import { computeWorld, createPose } from '@marrowjs/core';
 import { createBiped } from '../src/biped.js';
 import { createBipedClips } from '../src/biped-clips.js';
 import { TARGET_OPTIONS, createRetargetDemo } from '../src/retarget-demo.js';

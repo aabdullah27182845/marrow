@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { createPose, createSkeleton } from '@marrow/core';
-import { createClip, sampleClip } from '@marrow/anim';
+import { createPose, createSkeleton } from '@marrowjs/core';
+import { createClip, sampleClip } from '@marrowjs/anim';
 import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { seededRandom } from './helpers.js';
 

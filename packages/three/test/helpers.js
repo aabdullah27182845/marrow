@@ -1,4 +1,4 @@
-import { createPose, createSkeleton } from '@marrow/core';
+import { createPose, createSkeleton } from '@marrowjs/core';
 
 /** Deterministic pseudo-random numbers in [0, 1) (mulberry32). */
 export function seededRandom(seed) {

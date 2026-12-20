@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { autoBoneMap, canonicalBone } from '@marrow/anim';
+import { autoBoneMap, canonicalBone } from '@marrowjs/anim';
 
 /** A skeleton-like object from [name, parent name] pairs. */
 function rig(bones) {

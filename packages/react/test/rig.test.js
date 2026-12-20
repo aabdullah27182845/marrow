@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
-import { createSkeleton } from '@marrow/core';
-import { RigProvider, useRig, useSkeleton } from '@marrow/react';
+import { createSkeleton } from '@marrowjs/core';
+import { RigProvider, useRig, useSkeleton } from '@marrowjs/react';
 import { probe, render } from './render.js';
 
 const DATA = {

@@ -1,16 +1,16 @@
 import * as THREE from 'three';
-import { computeWorld, createPose, resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
-import { createThreeSkeleton, syncToThree } from '@marrow/three';
+import { computeWorld, createPose, resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
+import { createThreeSkeleton, syncToThree } from '@marrowjs/three';
 
 const BONE_COLOR = 0xffb347;
 
 /**
  * Three.js objects for one loaded asset: skinned meshes and a bone overlay. Meshes skin on the
- * GPU through a `THREE.Skeleton` built by `@marrow/three`; the overlay draws Marrow's own world
+ * GPU through a `THREE.Skeleton` built by `@marrowjs/three`; the overlay draws Marrow's own world
  * matrices. Everything per frame goes through preallocated buffers. `update` poses the rig from a clip;
  * callers that pose `pose` themselves call `draw` instead.
- * @param {ReturnType<typeof import('@marrow/gltf').loadGLTF>} asset
+ * @param {ReturnType<typeof import('@marrowjs/gltf').loadGLTF>} asset
  * @param {{ color?: number }} [options] Mesh colour.
  */
 export function createRigView(asset, { color = 0x9fb8d6 } = {}) {

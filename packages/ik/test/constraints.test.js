@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { quat } from '@marrow/core';
-import { ballConstraint, hingeConstraint, twistConstraint } from '@marrow/ik';
+import { quat } from '@marrowjs/core';
+import { ballConstraint, hingeConstraint, twistConstraint } from '@marrowjs/ik';
 import { constrainAt } from '../src/constraints.js';
 import { randomQuat, seededRandom, violation } from './helpers.js';
 

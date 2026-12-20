@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@marrow/playground"]
+  "ignore": ["@marrowjs/playground"]
 }

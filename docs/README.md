@@ -4,14 +4,14 @@ Start with the [main README](../README.md) for the quick start, then pick what y
 
 ## Packages
 
-| Page                                 | Covers                                                           |
-| ------------------------------------ | ---------------------------------------------------------------- |
-| [@marrow/core](./packages/core.md)   | Maths, skeletons, poses, forward kinematics, skinning matrices   |
-| [@marrow/ik](./packages/ik.md)       | Two-bone, CCD, FABRIK and look-at solvers, joint constraints     |
-| [@marrow/anim](./packages/anim.md)   | Clips, blending, masks, blend trees, state machines, retargeting |
-| [@marrow/gltf](./packages/gltf.md)   | Loading `.glb` and `.gltf` files                                 |
-| [@marrow/three](./packages/three.md) | Animating Three.js meshes, drawing Marrow skeletons with Three   |
-| [@marrow/react](./packages/react.md) | Frame clock, skeleton and IK hooks, `RigProvider`                |
+| Page                                   | Covers                                                           |
+| -------------------------------------- | ---------------------------------------------------------------- |
+| [@marrowjs/core](./packages/core.md)   | Maths, skeletons, poses, forward kinematics, skinning matrices   |
+| [@marrowjs/ik](./packages/ik.md)       | Two-bone, CCD, FABRIK and look-at solvers, joint constraints     |
+| [@marrowjs/anim](./packages/anim.md)   | Clips, blending, masks, blend trees, state machines, retargeting |
+| [@marrowjs/gltf](./packages/gltf.md)   | Loading `.glb` and `.gltf` files                                 |
+| [@marrowjs/three](./packages/three.md) | Animating Three.js meshes, drawing Marrow skeletons with Three   |
+| [@marrowjs/react](./packages/react.md) | Frame clock, skeleton and IK hooks, `RigProvider`                |
 
 ## Guides and background
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import pkg from '../package.json';
 
-describe('@marrow/anim', () => {
+describe('@marrowjs/anim', () => {
   it('resolves through its package exports', async () => {
-    const mod = await import('@marrow/anim');
+    const mod = await import('@marrowjs/anim');
     expect(Object.keys(mod).sort()).toEqual([
       'addPoses',
       'applyMask',

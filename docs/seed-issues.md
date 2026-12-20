@@ -13,7 +13,7 @@ Every task must keep `npm run lint` and `npm test` passing, follow [CONTRIBUTING
 | 5   | Playground: drop a `.glb` file onto the viewport        | good first issue | playground |
 | 6   | Playground: Space to play and pause, arrow keys to step | good first issue | playground |
 | 7   | Playground: list the loaded asset's bones               | good first issue | playground |
-| 8   | Add a `useClip` hook to `@marrow/react`                 | good first issue | react      |
+| 8   | Add a `useClip` hook to `@marrowjs/react`               | good first issue | react      |
 | 9   | Type-check the JSDoc in CI                              | help wanted      | tooling    |
 | 10  | Cache the last keyframe per track when sampling         | help wanted      | anim       |
 | 11  | 2D blend trees                                          | help wanted      | anim       |
@@ -30,7 +30,7 @@ Every task must keep `npm run lint` and `npm test` passing, follow [CONTRIBUTING
 
 ## 1. Add `vec3.distance` and `vec3.squaredLength`
 
-**Labels:** good first issue · **Package:** `@marrow/core`
+**Labels:** good first issue · **Package:** `@marrowjs/core`
 
 Code that measures how far a foot is from its target currently writes `Math.hypot(a[0] - b[0], ...)` by hand.
 
@@ -44,7 +44,7 @@ Code that measures how far a foot is from its target currently writes `Math.hypo
 
 ## 2. Add `quat.angle` for the angle between two rotations
 
-**Labels:** good first issue · **Package:** `@marrow/core`
+**Labels:** good first issue · **Package:** `@marrowjs/core`
 
 IK tests and retargeting tests compare rotations by hand. A helper would make them clearer and is useful to users checking how far a bone turned.
 
@@ -58,7 +58,7 @@ IK tests and retargeting tests compare rotations by hand. A helper would make th
 
 ## 3. Benchmark `sampleClip` and `loadGLTF`
 
-**Labels:** good first issue · **Packages:** `@marrow/anim`, `@marrow/gltf`
+**Labels:** good first issue · **Packages:** `@marrowjs/anim`, `@marrowjs/gltf`
 
 [docs/benchmarks.md](./benchmarks.md) has no figure for sampling a single clip or for loading a file.
 
@@ -71,7 +71,7 @@ IK tests and retargeting tests compare rotations by hand. A helper would make th
 
 ## 4. Add an async `fetchGLTF(url)` helper
 
-**Labels:** good first issue · **Package:** `@marrow/gltf`
+**Labels:** good first issue · **Package:** `@marrowjs/gltf`
 
 `loadGLTF` never fetches, so `.gltf` files with external `.bin` buffers need the caller to fetch each buffer and pass `{ json, buffers }`.
 
@@ -120,9 +120,9 @@ Opening a file today goes through the side panel's file picker.
 - Works for the tentacle and for any loaded file; a file without a skin shows "No skeleton".
 - Highlighting changes only the overlay colour of one joint and allocates nothing per frame.
 
-## 8. Add a `useClip` hook to `@marrow/react`
+## 8. Add a `useClip` hook to `@marrowjs/react`
 
-**Labels:** good first issue · **Package:** `@marrow/react`
+**Labels:** good first issue · **Package:** `@marrowjs/react`
 
 Playing one clip on the provider's pose takes a `useEffect` with a clock subscription, written the same way every time.
 
@@ -150,7 +150,7 @@ Marrow is plain JavaScript with JSDoc types and `// @ts-check` in many files, bu
 
 ## 10. Cache the last keyframe per track when sampling
 
-**Labels:** help wanted · **Package:** `@marrow/anim`
+**Labels:** help wanted · **Package:** `@marrowjs/anim`
 
 `sampleClip` binary-searches every track's keyframes on every call. For a clip playing forward, the right keyframe is almost always the same as or next to last frame's.
 
@@ -164,7 +164,7 @@ Marrow is plain JavaScript with JSDoc types and `// @ts-check` in many files, bu
 
 ## 11. 2D blend trees
 
-**Labels:** help wanted · **Package:** `@marrow/anim`
+**Labels:** help wanted · **Package:** `@marrowjs/anim`
 
 Locomotion usually blends on direction and speed together. `createBlendTree1D` covers one parameter.
 
@@ -178,7 +178,7 @@ Locomotion usually blends on direction and speed together. `createBlendTree1D` c
 
 ## 12. Sync markers for blend trees
 
-**Labels:** help wanted · **Package:** `@marrow/anim`
+**Labels:** help wanted · **Package:** `@marrowjs/anim`
 
 Synced trees align clips by phase, which assumes every clip starts on the same foot. Named markers (for example `leftFootDown`) would align clips that don't.
 
@@ -192,7 +192,7 @@ Synced trees align clips by phase, which assumes every clip starts on the same f
 
 ## 13. Make a CCD sweep linear in chain length
 
-**Labels:** help wanted · **Package:** `@marrow/ik`
+**Labels:** help wanted · **Package:** `@marrowjs/ik`
 
 Each CCD step updates the world transforms of every joint after it, so a sweep costs time proportional to the chain length squared: 8 µs on 3 bones but 235 µs on 20 ([benchmarks](./benchmarks.md)).
 
@@ -206,7 +206,7 @@ Each CCD step updates the world transforms of every joint after it, so a sweep c
 
 ## 14. Match bind stances before retargeting
 
-**Labels:** help wanted · **Package:** `@marrow/anim`
+**Labels:** help wanted · **Package:** `@marrowjs/anim`
 
 Retargeting assumes both rigs share a bind stance ([retargeting.md](./retargeting.md)). A T-pose source on an A-pose target keeps the arms about 45° apart.
 
@@ -220,7 +220,7 @@ Retargeting assumes both rigs share a bind stance ([retargeting.md](./retargetin
 
 ## 15. Keep feet planted after retargeting
 
-**Labels:** help wanted · **Packages:** `@marrow/anim`, `@marrow/ik`
+**Labels:** help wanted · **Packages:** `@marrowjs/anim`, `@marrowjs/ik`
 
 A retargeted character with different leg proportions slides or sinks its feet.
 
@@ -234,7 +234,7 @@ A retargeted character with different leg proportions slides or sinks its feet.
 
 ## 16. Support sparse accessors in the glTF loader
 
-**Labels:** help wanted · **Package:** `@marrow/gltf`
+**Labels:** help wanted · **Package:** `@marrowjs/gltf`
 
 Sparse accessors are rare in skinned assets but valid glTF. The loader currently throws on them.
 
@@ -248,7 +248,7 @@ Sparse accessors are rare in skinned assets but valid glTF. The loader currently
 
 ## 17. Optionally fold the armature node into root bones
 
-**Labels:** help wanted · **Package:** `@marrow/gltf`
+**Labels:** help wanted · **Package:** `@marrowjs/gltf`
 
 Transforms on nodes above the root joint, such as Blender's "Armature" object, are ignored, so a scaled armature loads at the wrong size ([ADR 0007](./adr/0007-gltf-loader-scope.md)).
 
@@ -261,7 +261,7 @@ Transforms on nodes above the root joint, such as Blender's "Armature" object, a
 
 ## 18. Faster `syncToThree`
 
-**Labels:** help wanted · **Package:** `@marrow/three`
+**Labels:** help wanted · **Package:** `@marrowjs/three`
 
 `syncToThree` takes about 11 µs for 100 bones, most of it in Three's setters, which update Euler angles on every quaternion change.
 
@@ -279,7 +279,7 @@ Transforms on nodes above the root joint, such as Blender's "Armature" object, a
 
 Marrow claims to work with any renderer, but every demo uses Three.js.
 
-**Scope:** `examples/webgl2/`, a single-page example that loads the tentacle with `@marrow/gltf`, plays a clip, and skins it in a WebGL2 vertex shader using `computeSkinMatrices` uploaded as a uniform array or texture. No dependencies beyond Marrow; served with Vite.
+**Scope:** `examples/webgl2/`, a single-page example that loads the tentacle with `@marrowjs/gltf`, plays a clip, and skins it in a WebGL2 vertex shader using `computeSkinMatrices` uploaded as a uniform array or texture. No dependencies beyond Marrow; served with Vite.
 
 **Acceptance criteria**
 

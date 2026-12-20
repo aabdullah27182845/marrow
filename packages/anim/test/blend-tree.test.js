@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createPose, createSkeleton } from '@marrow/core';
-import { createBlendTree1D, createClip } from '@marrow/anim';
+import { createPose, createSkeleton } from '@marrowjs/core';
+import { createBlendTree1D, createClip } from '@marrowjs/anim';
 
 const skeleton = createSkeleton({
   names: ['a', 'b'],

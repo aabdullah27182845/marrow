@@ -1,9 +1,9 @@
-# @marrow/react
+# @marrowjs/react
 
 React hooks and a provider that run Marrow animation without re-rendering every frame. `react` 18 or later is a peer dependency. The package never touches the DOM or Three.js, so it works with `react-dom`, react-three-fiber or any other renderer.
 
 ```sh
-npm install @marrow/react @marrow/core @marrow/ik react
+npm install @marrowjs/react @marrowjs/core @marrowjs/ik react
 ```
 
 ## The rule
@@ -14,9 +14,9 @@ Per-frame data never goes through React state. A component renders once; its fra
 
 ```jsx
 import { useEffect } from 'react';
-import { resetToBind } from '@marrow/core';
-import { sampleClip } from '@marrow/anim';
-import { RigProvider, useAnimationClock, useIK, useRig } from '@marrow/react';
+import { resetToBind } from '@marrowjs/core';
+import { sampleClip } from '@marrowjs/anim';
+import { RigProvider, useAnimationClock, useIK, useRig } from '@marrowjs/react';
 
 const ARM = { solver: 'twoBone', root: 'UpperArm.L', mid: 'LowerArm.L', tip: 'Hand.L' };
 
@@ -40,7 +40,7 @@ function Animator({ walk, onPose }) {
         sampleClip(walk, skeleton, time, pose);
         targetRef.current.set([0.4, 1.2, 0.3]);
         solve(); // the provider's pose
-        onPose(pose); // for example, syncToThree from @marrow/three
+        onPose(pose); // for example, syncToThree from @marrowjs/three
       }),
     [clock, skeleton, pose, walk, targetRef, solve, onPose],
   );
@@ -84,7 +84,7 @@ Returns `source` if it's already a skeleton, builds one with `createSkeleton` if
 
 ### `useIK(options)`
 
-Returns `{ targetRef, solve }` for one of `@marrow/ik`'s solvers.
+Returns `{ targetRef, solve }` for one of `@marrowjs/ik`'s solvers.
 
 - `options.solver` is `'twoBone'`, `'ccd'`, `'fabrik'` or `'lookAt'`. Every other option passes to the solver, except that `root`, `mid`, `tip`, `bone` and `chain` entries may be bone names.
 - `options.skeleton` defaults to the provider's skeleton, and `solve(pose)` defaults to the provider's pose.

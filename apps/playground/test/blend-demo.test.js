@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createPose, resetToBind } from '@marrow/core';
-import { blendPoses, sampleClip } from '@marrow/anim';
+import { createPose, resetToBind } from '@marrowjs/core';
+import { blendPoses, sampleClip } from '@marrowjs/anim';
 import { createBiped } from '../src/biped.js';
 import { createBipedClips } from '../src/biped-clips.js';
 import { DEMOS, createBlendDemo } from '../src/blend-demo.js';

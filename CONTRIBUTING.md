@@ -13,22 +13,22 @@ npm install
 npm run lint && npm test
 ```
 
-The repository is an npm workspaces monorepo. `npm install` at the root links every package under `packages/` and `apps/`, so `import '@marrow/core'` works anywhere in the repo.
+The repository is an npm workspaces monorepo. `npm install` at the root links every package under `packages/` and `apps/`, so `import '@marrowjs/core'` works anywhere in the repo.
 
 ## Scripts
 
-| Command                               | What it does                                    |
-| ------------------------------------- | ----------------------------------------------- |
-| `npm test`                            | Runs every test once with Vitest                |
-| `npm run test:watch`                  | Runs Vitest in watch mode                       |
-| `npm run coverage`                    | Runs the tests and writes a coverage report     |
-| `npm run bench`                       | Runs the Vitest benchmarks (`*.bench.js` files) |
-| `npm run lint`                        | Runs ESLint and checks Prettier formatting      |
-| `npm run format`                      | Rewrites files with Prettier and ESLint `--fix` |
-| `npm run changeset`                   | Records a change for the next release changelog |
-| `npm run dev -w @marrow/playground`   | Starts the playground at http://localhost:5173  |
-| `npm run build -w @marrow/playground` | Builds the playground as a static site          |
-| `npm run fixtures -w @marrow/gltf`    | Regenerates the glTF test fixtures              |
+| Command                                 | What it does                                    |
+| --------------------------------------- | ----------------------------------------------- |
+| `npm test`                              | Runs every test once with Vitest                |
+| `npm run test:watch`                    | Runs Vitest in watch mode                       |
+| `npm run coverage`                      | Runs the tests and writes a coverage report     |
+| `npm run bench`                         | Runs the Vitest benchmarks (`*.bench.js` files) |
+| `npm run lint`                          | Runs ESLint and checks Prettier formatting      |
+| `npm run format`                        | Rewrites files with Prettier and ESLint `--fix` |
+| `npm run changeset`                     | Records a change for the next release changelog |
+| `npm run dev -w @marrowjs/playground`   | Starts the playground at http://localhost:5173  |
+| `npm run build -w @marrowjs/playground` | Builds the playground as a static site          |
+| `npm run fixtures -w @marrowjs/gltf`    | Regenerates the glTF test fixtures              |
 
 ## Layout
 
@@ -113,7 +113,7 @@ Marrow uses [Changesets](https://github.com/changesets/changesets). Versions are
 
 1. Every pull request that changes a published package adds a changeset: `npm run changeset`, pick the packages, choose patch, minor or major, and write one or two sentences for the changelog. Commit the generated file in `.changeset/`.
 2. To prepare a release, a maintainer runs `npx changeset version` on `main`. It bumps the versions, updates internal dependency ranges (including the private playground's), writes each package's `CHANGELOG.md`, and deletes the used changesets. Then run `npm install` to refresh the lockfile, check `npm run lint && npm test`, and commit.
-3. Before publishing, check what each package would ship with `npm pack --dry-run -w @marrow/core` (and so on): `src/`, `README.md`, `CHANGELOG.md`, `LICENSE` and `package.json`, nothing else.
+3. Before publishing, check what each package would ship with `npm pack --dry-run -w @marrowjs/core` (and so on): `src/`, `README.md`, `CHANGELOG.md`, `LICENSE` and `package.json`, nothing else.
 4. Publishing is `npx changeset publish`, run by a maintainer with npm access. Nothing has been published yet; `0.1.0` is prepared and waiting.
 
 The playground is private and ignored by Changesets.

@@ -1,7 +1,7 @@
 // @ts-check
 
-/** @typedef {ReturnType<typeof import('@marrow/core').createSkeleton>} Skeleton */
-/** @typedef {ReturnType<typeof import('@marrow/core').createPose>} Pose */
+/** @typedef {ReturnType<typeof import('@marrowjs/core').createSkeleton>} Skeleton */
+/** @typedef {ReturnType<typeof import('@marrowjs/core').createPose>} Pose */
 /** @typedef {import('./constraints.js').ConstraintEntry} ConstraintEntry */
 
 /**

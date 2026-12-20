@@ -1,5 +1,5 @@
 // @ts-check
-import { createClip } from '@marrow/anim';
+import { createClip } from '@marrowjs/anim';
 import { readAccessor } from './accessors.js';
 
 const INTERPOLATION = { STEP: 'step', LINEAR: 'linear', CUBICSPLINE: 'cubic' };
@@ -13,7 +13,7 @@ const PATHS = new Set(['translation', 'rotation', 'scale']);
  * @param {Uint8Array[]} buffers
  * @param {number} index
  * @param {string[]} names Unique node names.
- * @returns {ReturnType<typeof import('@marrow/anim').createClip>}
+ * @returns {ReturnType<typeof import('@marrowjs/anim').createClip>}
  */
 export function buildClip(json, buffers, index, names) {
   const animation = json.animations[index];

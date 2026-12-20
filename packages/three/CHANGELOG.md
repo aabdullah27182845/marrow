@@ -1,12 +1,12 @@
-# @marrow/three
+# @marrowjs/three
 
 ## 0.1.0
 
 ### Minor Changes
 
-- First release. Forward kinematics and skinning matrices (`@marrow/core`), two-bone, CCD, FABRIK and look-at IK with joint constraints (`@marrow/ik`), clip sampling, blending, additive layers, masks, 1D blend trees, state machines and retargeting (`@marrow/anim`), a dependency-free glTF 2.0 loader (`@marrow/gltf`), and adapters for Three.js (`@marrow/three`) and React (`@marrow/react`).
+- First release. Forward kinematics and skinning matrices (`@marrowjs/core`), two-bone, CCD, FABRIK and look-at IK with joint constraints (`@marrowjs/ik`), clip sampling, blending, additive layers, masks, 1D blend trees, state machines and retargeting (`@marrowjs/anim`), a dependency-free glTF 2.0 loader (`@marrowjs/gltf`), and adapters for Three.js (`@marrowjs/three`) and React (`@marrowjs/react`).
 
 ### Patch Changes
 
 - Updated dependencies
-  - @marrow/core@0.1.0
+  - @marrowjs/core@0.1.0

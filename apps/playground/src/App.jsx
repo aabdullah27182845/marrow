@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useAnimationClock } from '@marrow/react';
+import { useAnimationClock } from '@marrowjs/react';
 import { BlendPanel } from './BlendPanel.jsx';
 import { ClipPanel } from './ClipPanel.jsx';
 import { IKPanel } from './IKPanel.jsx';

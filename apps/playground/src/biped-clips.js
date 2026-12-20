@@ -1,4 +1,4 @@
-import { createClip } from '@marrow/anim';
+import { createClip } from '@marrowjs/anim';
 
 const DEG = Math.PI / 180;
 const KEYS = 24;

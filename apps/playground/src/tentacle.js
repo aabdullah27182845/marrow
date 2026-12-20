@@ -1,4 +1,4 @@
-import { createSkeleton } from '@marrow/core';
+import { createSkeleton } from '@marrowjs/core';
 
 /**
  * A procedural tentacle for the IK demo: a straight chain of `joints` bones rising along +Y from

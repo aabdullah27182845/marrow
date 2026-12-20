@@ -1,5 +1,5 @@
 {
-  "name": "@marrow/gltf",
+  "name": "@marrowjs/gltf",
   "version": "0.1.0",
   "description": "Minimal zero-dependency glTF 2.0 loader for skins and animations.",
   "keywords": [
@@ -34,7 +34,7 @@
     "node": ">=20.19.0"
   },
   "dependencies": {
-    "@marrow/anim": "0.1.0",
-    "@marrow/core": "0.1.0"
+    "@marrowjs/anim": "0.1.0",
+    "@marrowjs/core": "0.1.0"
   }
 }

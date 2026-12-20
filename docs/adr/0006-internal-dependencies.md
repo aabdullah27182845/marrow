@@ -5,18 +5,18 @@
 
 ## Context
 
-The [brief](../brief.md) says `core`, `ik`, `anim` and `gltf` have zero runtime dependencies. Taken literally, `@marrow/gltf` could not call `createSkeleton` from `@marrow/core` or `createClip` from `@marrow/anim`, and would have to copy them. `@marrow/ik` will face the same problem in M3.
+The [brief](../brief.md) says `core`, `ik`, `anim` and `gltf` have zero runtime dependencies. Taken literally, `@marrowjs/gltf` could not call `createSkeleton` from `@marrowjs/core` or `createClip` from `@marrowjs/anim`, and would have to copy them. `@marrowjs/ik` will face the same problem in M3.
 
 ## Decision
 
-These four packages have **no third-party runtime dependencies**. They may depend on each other through `dependencies` entries such as `"@marrow/core": "0.0.0"`. npm workspaces link these locally, and Changesets keeps their versions in step.
+These four packages have **no third-party runtime dependencies**. They may depend on each other through `dependencies` entries such as `"@marrowjs/core": "0.0.0"`. npm workspaces link these locally, and Changesets keeps their versions in step.
 
-- `@marrow/anim` needs nothing at runtime. It uses `@marrow/core` only in tests, as a dev dependency.
-- `@marrow/gltf` depends on `@marrow/core` and `@marrow/anim`.
+- `@marrowjs/anim` needs nothing at runtime. It uses `@marrowjs/core` only in tests, as a dev dependency.
+- `@marrowjs/gltf` depends on `@marrowjs/core` and `@marrowjs/anim`.
 
-Each package's smoke test checks that every runtime dependency starts with `@marrow/`.
+Each package's smoke test checks that every runtime dependency starts with `@marrowjs/`.
 
 ## Consequences
 
-- Installing `@marrow/gltf` also installs `@marrow/core` and `@marrow/anim`, but nothing from outside the project.
+- Installing `@marrowjs/gltf` also installs `@marrowjs/core` and `@marrowjs/anim`, but nothing from outside the project.
 - Internal dependencies must not form a cycle.

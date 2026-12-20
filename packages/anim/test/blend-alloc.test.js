@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createPose, createSkeleton } from '@marrow/core';
+import { createPose, createSkeleton } from '@marrowjs/core';
 import {
   addPoses,
   applyMask,
@@ -9,7 +9,7 @@ import {
   createMask,
   createStateMachine,
   subtractPoses,
-} from '@marrow/anim';
+} from '@marrowjs/anim';
 import { steadyStateAllocations } from '../../../test-utils/gc.js';
 import { seededRandom } from './helpers.js';
 
